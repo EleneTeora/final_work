@@ -1,0 +1,817 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>與 AI 共學：UI/UX 與視覺傳達設計</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="42264cd3-de9f-807b-b92a-dedb0a256551" class="page sans"><header><h1 class="page-title" dir="auto"><strong>與 AI 共學：UI/UX 與視覺傳達設計</strong></h1><p class="page-description" dir="auto"></p></header><div class="page-body"><figure id="42264cd3-de9f-8085-8628-fd660022f0ca" dir="ltr"><div class="source"><a href="https://chatgpt.com/share/6b04fe10-2234-83ec-a230-57a6cd916762?ogimg=plain" data-notion-file="https://chatgpt.com/share/6b04fe10-2234-83ec-a230-57a6cd916762?ogimg=plain" data-notion-file-alias="6b04fe10-2234-83ec-a230-57a6cd916762?ogimg=plain">6b04fe10-2234-83ec-a230-57a6cd916762?ogimg=plain</a></div></figure><figure id="42264cd3-de9f-80b3-ac4f-c3ac5dc40729" class="image" data-notion-image="%E8%88%87%20AI%20%E5%85%B1%E5%AD%B8%EF%BC%9AUI%20UX%20%E8%88%87%E8%A6%96%E8%A6%BA%E5%82%B3%E9%81%94%E8%A8%AD%E8%A8%88/0257403C-8874-45CE-BB8D-B16D104B5336.png" dir="ltr"><a href="%E8%88%87%20AI%20%E5%85%B1%E5%AD%B8%EF%BC%9AUI%20UX%20%E8%88%87%E8%A6%96%E8%A6%BA%E5%82%B3%E9%81%94%E8%A8%AD%E8%A8%88/0257403C-8874-45CE-BB8D-B16D104B5336.png"><img style="width:501px" src="%E8%88%87%20AI%20%E5%85%B1%E5%AD%B8%EF%BC%9AUI%20UX%20%E8%88%87%E8%A6%96%E8%A6%BA%E5%82%B3%E9%81%94%E8%A8%AD%E8%A8%88/0257403C-8874-45CE-BB8D-B16D104B5336.png"/></a></figure><p id="42264cd3-de9f-8088-bbb6-ec7bb453f7bf" class="" dir="auto"><strong>一、討論主題與學習目標</strong></p><p id="42264cd3-de9f-80cc-9405-fe3e8ed929a4" class="" dir="auto"><strong>討論主題：</strong> 網頁設計中的 UI/UX 在視覺傳達設計中的應用</p><p id="42264cd3-de9f-800b-8832-dd20d5f3a1bc" class="" dir="auto">本次透過與 AI 討論，了解 UI（User Interface，使用者介面）與 UX（User Experience，使用者體驗）的基本概念，並探討兩者與視覺傳達設計之間的關聯。</p><p id="42264cd3-de9f-80d6-ad1b-f6e2c3eb12aa" class="" dir="auto">進一步以自己的 WordPress 個人網站為案例，分析網站目前的 UI/UX 設計，找出優點及可以改善的地方，將理論應用於實際網頁設計。</p><p id="42264cd3-de9f-8042-94db-d78ae40e0d4a" class="" dir="auto">
+</p><p id="42264cd3-de9f-80bf-b358-fa9ba4e823b7" class="" dir="auto"><strong>二、UI/UX 基本概念</strong></p><p id="42264cd3-de9f-8014-8c05-f6a9d8e10553" class="" dir="auto"><strong>1. UI（User Interface）使用者介面</strong></p><p id="42264cd3-de9f-8057-931f-e3469e1fe6f5" class="" dir="auto">UI 著重於網站的視覺呈現與操作介面，讓使用者能夠直覺地理解網站資訊及功能。</p><p id="42264cd3-de9f-807d-8cb6-d450a617ec77" class="" dir="auto"><strong>主要學習重點：</strong></p><table id="42264cd3-de9f-803d-be66-ddaecbe063ae" class="simple-table" dir="ltr"><tbody><tr id="42264cd3-de9f-80fc-adf6-c850b89aa36b" dir="ltr"><td id="&gt;}Hb" class=""><strong>項目</strong></td><td id="hSRg" class=""><strong>設計內容</strong></td></tr><tr id="42264cd3-de9f-80b6-92d7-fbba6f92995c" dir="ltr"><td id="&gt;}Hb" class="">色彩配置</td><td id="hSRg" class="">主色、輔助色、品牌色</td></tr><tr id="42264cd3-de9f-8079-8cab-c4dc15b4a0df" dir="ltr"><td id="&gt;}Hb" class="">字體排版</td><td id="hSRg" class="">字體選擇、大小、粗細、層級</td></tr><tr id="42264cd3-de9f-80c6-a0a5-cecfc73ec553" dir="ltr"><td id="&gt;}Hb" class="">版面配置</td><td id="hSRg" class="">網格、留白、對齊、比例</td></tr><tr id="42264cd3-de9f-80da-8ed6-dc0ac25da4bc" dir="ltr"><td id="&gt;}Hb" class="">圖像設計</td><td id="hSRg" class="">照片、插畫、圖示、視覺元素</td></tr><tr id="42264cd3-de9f-80df-8d42-f9d0ca6d7972" dir="ltr"><td id="&gt;}Hb" class="">操作元件</td><td id="hSRg" class="">按鈕、選單、搜尋欄、連結</td></tr><tr id="42264cd3-de9f-80b3-83d6-e52281f31bca" dir="ltr"><td id="&gt;}Hb" class="">視覺一致性</td><td id="hSRg" class="">統一網站的設計風格</td></tr></tbody></table><p id="42264cd3-de9f-8096-998b-fc6ae9a4cde1" class="" dir="auto">核心問題：網站看起來如何？視覺是否具有吸引力及辨識度？</p><p id="42264cd3-de9f-80ef-a611-ee50cb17233b" class="" dir="auto"><strong>2. UX（User Experience）使用者體驗</strong></p><p id="42264cd3-de9f-804e-98fc-f112803e0715" class="" dir="auto">UX 著重於使用者使用網站時的整體感受，包含操作流程、資訊取得效率及使用便利性。</p><p id="42264cd3-de9f-808b-9bb0-eff83b9865b6" class="" dir="auto"><strong>主要學習重點：</strong></p><table id="42264cd3-de9f-80b7-a5a2-c0817d5ba949" class="simple-table" dir="ltr"><tbody><tr id="42264cd3-de9f-802c-aa51-fa272c8c8547" dir="ltr"><td id="LXzG" class=""><strong>項目</strong></td><td id="gN[v" class=""><strong>設計內容</strong></td></tr><tr id="42264cd3-de9f-8073-9dd4-e710c4c8a5c3" dir="ltr"><td id="LXzG" class="">使用者需求</td><td id="gN[v" class="">了解目標受眾及使用目的</td></tr><tr id="42264cd3-de9f-802f-8c1f-dc76d896da3c" dir="ltr"><td id="LXzG" class="">使用者流程</td><td id="gN[v" class="">規劃進入網站到完成操作的步驟</td></tr><tr id="42264cd3-de9f-805b-bce9-d6518d5c9007" dir="ltr"><td id="LXzG" class="">資訊架構</td><td id="gN[v" class="">分類內容，讓資訊容易被找到</td></tr><tr id="42264cd3-de9f-8099-aceb-de2dfa390758" dir="ltr"><td id="LXzG" class="">操作便利性</td><td id="gN[v" class="">減少不必要的操作步驟</td></tr><tr id="42264cd3-de9f-80a0-8072-e58462ae7993" dir="ltr"><td id="LXzG" class="">易用性測試</td><td id="gN[v" class="">觀察使用者是否能順利操作</td></tr><tr id="42264cd3-de9f-80db-80cf-c75d1345633c" dir="ltr"><td id="LXzG" class="">使用者回饋</td><td id="gN[v" class="">根據實際使用經驗持續改善</td></tr></tbody></table><p id="42264cd3-de9f-8056-8252-c846cf2a2847" class="" dir="auto">核心問題：網站是否容易使用？使用者能否順利找到需要的資訊？</p><p id="42264cd3-de9f-80b7-ae69-c1aed89dc2a9" class="" dir="auto"><strong>3. UI 與 UX 的差異</strong></p><table id="42264cd3-de9f-80d0-b3f3-f1bd4bad5de7" class="simple-table" dir="ltr"><tbody><tr id="42264cd3-de9f-80d4-a78a-cfeb984dc4c7" dir="ltr"><td id=";Sxl" class=""><strong>比較</strong></td><td id="rrd}" class=""><strong>UI</strong></td><td id="REio" class=""><strong>UX</strong></td></tr><tr id="42264cd3-de9f-80a4-a0cc-f9cc4a2b0f99" dir="ltr"><td id=";Sxl" class="">中文</td><td id="rrd}" class="">使用者介面</td><td id="REio" class="">使用者體驗</td></tr><tr id="42264cd3-de9f-80ef-943a-e66b300de031" dir="ltr"><td id=";Sxl" class="">核心問題</td><td id="rrd}" class="">好不好看？</td><td id="REio" class="">好不好用？</td></tr><tr id="42264cd3-de9f-8009-8583-ff50e6184252" dir="ltr"><td id=";Sxl" class="">設計重點</td><td id="rrd}" class="">視覺呈現</td><td id="REio" class="">使用流程</td></tr><tr id="42264cd3-de9f-8000-9a6b-ed5c46449ed0" dir="ltr"><td id=";Sxl" class="">關注對象</td><td id="rrd}" class="">介面元素</td><td id="REio" class="">使用者需求</td></tr><tr id="42264cd3-de9f-80f2-82c0-f696e04a2229" dir="ltr"><td id=";Sxl" class="">常用方法</td><td id="rrd}" class="">色彩、排版、圖像</td><td id="REio" class="">使用者研究、流程規劃、測試</td></tr><tr id="42264cd3-de9f-80b0-ba86-eae5210084f3" dir="ltr"><td id=";Sxl" class="">最終目標</td><td id="rrd}" class="">美觀且一致</td><td id="REio" class="">直覺且便利</td></tr></tbody></table><p id="42264cd3-de9f-80d2-a5eb-ccd0b14d0859" class="" dir="auto">兩者並非獨立，而是需要共同配合。好的網站不只要有美觀的視覺設計，也需要讓使用者能夠輕鬆理解資訊及完成操作。</p><p id="42264cd3-de9f-8047-8544-fc80e4b2d28e" class="" dir="auto"><strong>三、UI/UX 與視覺傳達設計的關聯</strong></p><p id="42264cd3-de9f-8093-82c5-f255b192e9d5" class="" dir="auto">視覺傳達設計透過文字、圖像、色彩、符號及版面編排傳遞訊息；UI/UX 則將這些設計概念延伸至數位介面，進一步考量使用者的操作方式與整體體驗。</p><p id="42264cd3-de9f-8008-9c45-d6c26f5c9ef0" class="" dir="auto"><strong>1. 視覺設計：讓資訊容易被看見</strong></p><p id="42264cd3-de9f-809f-b9c9-d85f072bb3fb" class="" dir="auto">運用字體、色彩、構圖及版面配置，建立清楚的視覺層級。</p><ul id="42264cd3-de9f-80b6-ba19-c1fb6940c470" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用字體大小建立資訊層級。</li></ul><ul id="42264cd3-de9f-8044-852d-c0c2f7eb6447" class="bulleted-list" dir="auto"><li style="list-style-type:disc">利用色彩引導使用者注意重要資訊。</li></ul><ul id="42264cd3-de9f-8093-be04-c713b6d62629" class="bulleted-list" dir="auto"><li style="list-style-type:disc">透過留白改善畫面的閱讀性。</li></ul><ul id="42264cd3-de9f-8014-91ae-f4c0ea885408" class="bulleted-list" dir="auto"><li style="list-style-type:disc">利用圖片與文字建立視覺敘事。</li></ul><p id="42264cd3-de9f-8091-ab92-c92c317a71e0" class="" dir="auto"><strong>2. 資訊傳達：讓資訊容易被理解</strong></p><p id="42264cd3-de9f-8062-97e1-ee65818994c4" class="" dir="auto">視覺傳達設計強調訊息清晰度，而 UX 進一步思考使用者能否快速理解資訊。</p><ul id="42264cd3-de9f-80ce-9fd7-ca12b34f0a20" class="bulleted-list" dir="auto"><li style="list-style-type:disc">網站選單是否清楚？</li></ul><ul id="42264cd3-de9f-801a-b47d-e82df0e39364" class="bulleted-list" dir="auto"><li style="list-style-type:disc">重要資訊是否容易找到？</li></ul><ul id="42264cd3-de9f-80ca-915a-eda03d96b3d1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">文字與圖片是否能有效傳遞訊息？</li></ul><ul id="42264cd3-de9f-80ac-9fe9-fbaabcbe9b1d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">網站內容是否符合目標受眾需求？</li></ul><p id="42264cd3-de9f-80c6-ad7b-ca415e4537bb" class="" dir="auto"><strong>3. 互動體驗：讓資訊不只是被觀看</strong></p><p id="42264cd3-de9f-800c-9f25-d414eee429c9" class="" dir="auto">傳統平面設計多半是單向傳遞訊息，而 UI/UX 加入互動性，使用者可以透過點擊、滑動、搜尋及選擇參與資訊傳遞。</p><p id="42264cd3-de9f-80f5-b2f4-f085ac128e78" class="" dir="auto">因此，設計者除了思考「我要傳達什麼」，也需要思考「使用者會如何接收與回應」。</p><p id="42264cd3-de9f-805c-957f-f057a32acba2" class="" dir="auto"><strong>4. 五大學習重點</strong></p><table id="42264cd3-de9f-8023-ac6f-eada9d39ef7d" class="simple-table" dir="ltr"><tbody><tr id="42264cd3-de9f-803e-ac7a-f2b25d60d909" dir="ltr"><td id="ipqQ" class=""><strong>學習方向</strong></td><td id="E&lt;ld" class=""><strong>內容</strong></td></tr><tr id="42264cd3-de9f-80b2-a1c9-fb106e9dc8ec" dir="ltr"><td id="ipqQ" class="">視覺層級與資訊傳達</td><td id="E&lt;ld" class="">色彩、字體及排版</td></tr><tr id="42264cd3-de9f-8026-ae10-c7197162ee32" dir="ltr"><td id="ipqQ" class="">資訊架構與版面規劃</td><td id="E&lt;ld" class="">網站內容分類與資訊組織</td></tr><tr id="42264cd3-de9f-807a-9297-d762be6dc25a" dir="ltr"><td id="ipqQ" class="">跨裝置視覺設計</td><td id="E&lt;ld" class="">RWD 響應式設計</td></tr><tr id="42264cd3-de9f-8090-91c3-e15cd6fb5c59" dir="ltr"><td id="ipqQ" class="">互動設計與操作邏輯</td><td id="E&lt;ld" class="">按鈕、導覽列及操作回饋</td></tr><tr id="42264cd3-de9f-8041-82fd-fb7e1b813ac9" dir="ltr"><td id="ipqQ" class="">使用者需求與設計思考</td><td id="E&lt;ld" class="">使用者研究、測試及改善</td></tr></tbody></table><p id="42264cd3-de9f-8024-aa2b-f28181133837" class="" dir="auto"><strong>核心觀點：視覺傳達設計解決如何呈現訊息，而 UI/UX 進一步思考如何讓使用者理解訊息並與之互動。</strong></p><p id="42264cd3-de9f-806f-bad4-fc98172f8ecd" class="" dir="auto"><strong>四、個人 WordPress 網站 UI/UX 分析</strong></p><p id="42264cd3-de9f-80da-b135-ea04c0c65876" class="" dir="auto"><strong>網站名稱：</strong> Elene Teora</p><p id="42264cd3-de9f-80a2-9f3f-eace9dc9ed99" class="" dir="auto"><strong>網站網址：</strong> https://eleneteora.wordpress.com/</p><p id="42264cd3-de9f-807e-a88b-d29f727ebf2f" class="" dir="auto"><strong>網站定位：</strong> 個人興趣與創作經歷展示，結合 Fashion、Art、Dancing 等個人特色，呈現個人風格與多元創作經歷。</p><p id="42264cd3-de9f-80c9-8dac-ebaaa64c5229" class="" dir="auto"><strong>A. UI 使用者介面分析</strong></p><p id="42264cd3-de9f-80e1-8cc4-f2f988e4c661" class="" dir="auto"><strong>1. 視覺識別與個人風格</strong></p><p id="42264cd3-de9f-8011-b02e-c2a7669b5776" class="" dir="auto">網站以 Elene Teora 作為個人識別名稱，並以 Fashion、Art、Dancing 作為主要興趣標籤。</p><p id="42264cd3-de9f-802f-b5d9-f8e2f269680a" class="" dir="auto"><strong>優點：</strong></p><ul id="42264cd3-de9f-80c1-8f6c-cd292b95cb44" class="bulleted-list" dir="auto"><li style="list-style-type:disc">具有個人識別性。</li></ul><ul id="42264cd3-de9f-802e-90e3-d7627377fbfa" class="bulleted-list" dir="auto"><li style="list-style-type:disc">能快速傳達網站主題。</li></ul><ul id="42264cd3-de9f-8048-ab5f-c8238c0367d2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">透過興趣標籤建立訪客對個人的初步印象。</li></ul><p id="42264cd3-de9f-807d-87ce-d88b54c3c5f1" class="" dir="auto"><strong>改善方向：</strong></p><ul id="42264cd3-de9f-80c5-969d-c673b1181673" class="bulleted-list" dir="auto"><li style="list-style-type:disc">建立固定的品牌色、字體及圖像風格。</li></ul><ul id="42264cd3-de9f-808c-a7aa-f24b2e8e8c88" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓不同頁面具有一致的視覺識別。</li></ul><p id="42264cd3-de9f-804e-989f-c35ab8ac059a" class="" dir="auto"><strong>2. 文字排版與資訊層級</strong></p><p id="42264cd3-de9f-8002-b9b8-c731676b083e" class="" dir="auto">網站透過 Introduction、Interest 等分類呈現個人資訊，並將興趣區分為 Dancing、Fashion、Art、Film Editing。</p><p id="42264cd3-de9f-80ab-aed8-e1734fb0f6c6" class="" dir="auto"><strong>優點：</strong></p><ul id="42264cd3-de9f-80f3-a8e8-fcb9e8034844" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用標題及分類區分不同內容。</li></ul><ul id="42264cd3-de9f-80f3-ac96-d64417c981be" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓個人介紹具有基本的閱讀順序。</li></ul><p id="42264cd3-de9f-80c6-93a5-cfc0c9f76fce" class="" dir="auto"><strong>改善方向：</strong></p><ul id="42264cd3-de9f-8094-9d6b-ea8814906fc4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">增加字體大小、粗細及段落間距的差異。</li></ul><ul id="42264cd3-de9f-80da-aab3-c630b87bf9ac" class="bulleted-list" dir="auto"><li style="list-style-type:disc">將較長的文字搭配圖片或圖示，降低閱讀負擔。</li></ul><p id="42264cd3-de9f-80ec-954c-e81188382a6f" class="" dir="auto"><strong>3. 圖像與視覺敘事</strong></p><p id="42264cd3-de9f-80b7-b5d1-c86287973512" class="" dir="auto">網站不只透過文字介紹自己，也透過舞蹈影片、穿搭內容及藝術作品展示實際經歷。</p><p id="42264cd3-de9f-80e7-88c8-c0c9fa441537" class="" dir="auto"><strong>優點：</strong></p><ul id="42264cd3-de9f-808a-a6f5-c1299367d74f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圖像及影音內容讓個人經歷更具體。</li></ul><ul id="42264cd3-de9f-8067-bc15-e02b5fea734b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">增加網站豐富度。</li></ul><ul id="42264cd3-de9f-8010-bd2c-c294dfa03646" class="bulleted-list" dir="auto"><li style="list-style-type:disc">能夠呈現文字以外的個人特色。</li></ul><p id="42264cd3-de9f-8042-b656-dc1c96ab02c4" class="" dir="auto"><strong>改善方向：</strong></p><ul id="42264cd3-de9f-8050-97ed-e477fd5e03be" class="bulleted-list" dir="auto"><li style="list-style-type:disc">增加作品縮圖及簡短介紹。</li></ul><ul id="42264cd3-de9f-807a-8d37-c2f88e2b793a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">統一不同作品的圖片比例及排列方式。</li></ul><p id="42264cd3-de9f-8084-bec6-c7ced6862830" class="" dir="auto"><strong>4. 介面一致性</strong></p><p id="42264cd3-de9f-8046-acf5-ca5056a6e56e" class="" dir="auto">網站目前具有 About、All Articles、Dancing 等主要導覽項目。</p><p id="42264cd3-de9f-80f0-b6cb-c62f90ca96d7" class="" dir="auto"><strong>優點：</strong></p><ul id="42264cd3-de9f-80c8-892c-facec5eac383" class="bulleted-list" dir="auto"><li style="list-style-type:disc">主要功能分類簡單。</li></ul><ul id="42264cd3-de9f-804c-bed5-cf68e3e016f2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不會讓使用者面對太多選項。</li></ul><p id="42264cd3-de9f-8065-a322-f6ebe871791c" class="" dir="auto"><strong>改善方向：</strong></p><ul id="42264cd3-de9f-8047-b794-d223696abd65" class="bulleted-list" dir="auto"><li style="list-style-type:disc">統一各頁面的標題、圖片、文字及按鈕設計。</li></ul><ul id="42264cd3-de9f-8089-9671-ecafdb7dd3e6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓網站更接近完整的個人作品集。</li></ul><p id="42264cd3-de9f-8048-8254-dad6d9b5eb38" class="" dir="auto"><strong>B. UX 使用者體驗分析</strong></p><p id="42264cd3-de9f-804d-868e-e45b6ffc16e8" class="" dir="auto"><strong>1. 資訊架構</strong></p><p id="42264cd3-de9f-8013-99ad-d29e74d9e39b" class="" dir="auto">目前網站主要導覽架構：</p><ul id="42264cd3-de9f-80f7-aab4-f444e5d03101" class="bulleted-list" dir="auto"><li style="list-style-type:disc">About：自我介紹</li></ul><ul id="42264cd3-de9f-8009-8716-e54efe3b6551" class="bulleted-list" dir="auto"><li style="list-style-type:disc">All Articles：文章列表</li></ul><ul id="42264cd3-de9f-80b7-a105-d6b07ef829b3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Dancing：舞蹈作品</li></ul><p id="42264cd3-de9f-8070-854a-e1679281c672" class="" dir="auto"><strong>分析：</strong></p><p id="42264cd3-de9f-8084-ba80-cc7a65ed587e" class="" dir="auto">目前架構簡單易懂，但內容分類仍有擴充空間。使用者若想尋找穿搭或藝術作品，可能需要先進入文章列表才能找到相關內容。</p><p id="42264cd3-de9f-80d6-ae7c-fa8bb295179b" class="" dir="auto"><strong>改善方向：</strong></p><p id="42264cd3-de9f-8081-a3e4-f091abb1ec68" class="" dir="auto">增加 Fashion、Dance、Art、Video 等分類，讓訪客能直接找到感興趣的內容。</p><p id="42264cd3-de9f-8096-9093-e3aa76fc800a" class="" dir="auto"><strong>2. 使用者操作流程</strong></p><p id="42264cd3-de9f-8076-be59-fdf67ad47ce5" class="" dir="auto">以品牌合作廠商為例：</p><ol type="1" id="42264cd3-de9f-8000-9d0b-ffe2ad651c70" class="numbered-list" start="1" dir="auto"><li>進入網站首頁。</li></ol><ol type="1" id="42264cd3-de9f-801c-8b03-fbf9d9a65b66" class="numbered-list" start="2" dir="auto"><li>閱讀 About，了解個人背景。</li></ol><ol type="1" id="42264cd3-de9f-8059-9c78-c70eb93b3fb0" class="numbered-list" start="3" dir="auto"><li>進入作品或文章頁面。</li></ol><ol type="1" id="42264cd3-de9f-8079-a84c-d7e337794ed6" class="numbered-list" start="4" dir="auto"><li>尋找相關作品及外部連結。</li></ol><ol type="1" id="42264cd3-de9f-8024-b6ff-c8a19c2adf1e" class="numbered-list" start="5" dir="auto"><li>透過 Instagram 或 Email 聯絡。</li></ol><p id="42264cd3-de9f-80b3-8a39-c9ba8cc2b99a" class="" dir="auto"><strong>分析：</strong></p><p id="42264cd3-de9f-805e-8b17-fc693272f1da" class="" dir="auto">使用者可以完成基本瀏覽，但品牌合作廠商可能需要花費較多時間尋找作品。</p><p id="42264cd3-de9f-8056-b01c-d9f033ad793a" class="" dir="auto"><strong>改善方向：</strong></p><p id="42264cd3-de9f-80d0-ab76-e875f99b5884" class="" dir="auto">在首頁增加 Featured Works（精選作品），並設置清楚的 Instagram、Email 聯絡入口。</p><p id="42264cd3-de9f-8097-9776-d65985df1a29" class="" dir="auto"><strong>3. 資訊取得效率</strong></p><p id="42264cd3-de9f-801c-be87-fa37d5333d75" class="" dir="auto">當作品數量增加時，單純依照文章時間排列，可能讓使用者難以找到特定類型的內容。</p><p id="42264cd3-de9f-8080-ab50-f7b593270ebe" class="" dir="auto"><strong>改善方向：</strong></p><ul id="42264cd3-de9f-8000-90b7-cdb855903e27" class="bulleted-list" dir="auto"><li style="list-style-type:disc">增加作品分類標籤。</li></ul><ul id="42264cd3-de9f-8044-a8e0-c4995f955393" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用作品縮圖搭配簡短說明。</li></ul><ul id="42264cd3-de9f-807d-8933-f0e09112fed7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">將重要作品放在頁面較前面的位置。</li></ul><p id="42264cd3-de9f-805d-a346-cbcfaaab9898" class="" dir="auto"><strong>4. 互動與操作便利性</strong></p><p id="42264cd3-de9f-804e-b0c1-ec65c92a2b58" class="" dir="auto">網站提供文章導覽、搜尋欄及外部影音連結。</p><p id="42264cd3-de9f-8044-8d8b-f85d611cd022" class="" dir="auto"><strong>改善方向：</strong></p><ul id="42264cd3-de9f-80b8-b6a2-ef929414808d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">增加 View My Works 按鈕。</li></ul><ul id="42264cd3-de9f-8054-b8cd-caef2cfae288" class="bulleted-list" dir="auto"><li style="list-style-type:disc">增加 Watch My Performance 入口。</li></ul><ul id="42264cd3-de9f-803e-898b-f57813e3ec27" class="bulleted-list" dir="auto"><li style="list-style-type:disc">增加 Contact Me 聯絡按鈕。</li></ul><ul id="42264cd3-de9f-80b2-9209-f4f392b5cab2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓使用者清楚知道每個按鈕可以帶往哪個頁面。</li></ul><p id="42264cd3-de9f-800e-88e6-e72f79039363" class="" dir="auto"><strong>5. 使用者需求與目標受眾</strong></p><table id="42264cd3-de9f-8024-bf7c-c7fd8978289f" class="simple-table" dir="ltr"><tbody><tr id="42264cd3-de9f-808b-81c9-e3d7f1733fd3" dir="ltr"><td id="xFfY" class=""><strong>目標受眾</strong></td><td id="=evH" class=""><strong>主要需求</strong></td></tr><tr id="42264cd3-de9f-804a-9213-d7a24bdaaf1a" dir="ltr"><td id="xFfY" class="">品牌合作廠商</td><td id="=evH" class="">社群經營及內容創作能力</td></tr><tr id="42264cd3-de9f-80f6-8026-d2b251f36e33" dir="ltr"><td id="xFfY" class="">舞蹈相關人士</td><td id="=evH" class="">舞蹈經歷及表演作品</td></tr><tr id="42264cd3-de9f-805c-b368-cfc686a5646b" dir="ltr"><td id="xFfY" class="">藝術創作者</td><td id="=evH" class="">繪畫、動畫及設計作品</td></tr><tr id="42264cd3-de9f-805d-92f6-ffdb4ab83f24" dir="ltr"><td id="xFfY" class="">一般訪客</td><td id="=evH" class="">個人特色及興趣</td></tr></tbody></table><p id="42264cd3-de9f-808c-a33d-e3859cb68a91" class="" dir="auto"><strong>改善方向：</strong> 網站需要同時考慮不同訪客的需求，讓每個人都能快速找到與自己相關的資訊。</p><p id="42264cd3-de9f-8005-bcc7-c29b1296223c" class="" dir="auto"><strong>五、個人網站的 UI/UX 優化規劃</strong></p><p id="42264cd3-de9f-8000-97ff-d144648f46f7" class="" dir="auto">不需要完全推翻原本的網站，而是保留個人風格，將網站從「個人興趣部落格」升級成「個人品牌作品集」。</p><p id="42264cd3-de9f-8093-b927-d2cec13e22c4" class="" dir="auto"><strong>01｜HOME 首頁</strong></p><p id="42264cd3-de9f-8084-a86a-c11b19000c64" class="" dir="auto"><strong>目標：建立第一印象</strong></p><ul id="42264cd3-de9f-8065-b635-e0fc7228ca67" class="bulleted-list" dir="auto"><li style="list-style-type:disc">放入個人照片。</li></ul><ul id="42264cd3-de9f-803e-88e7-f9dbd16ef915" class="bulleted-list" dir="auto"><li style="list-style-type:disc">呈現姓名及個人標語。</li></ul><ul id="42264cd3-de9f-80fb-9495-ecfcb941d483" class="bulleted-list" dir="auto"><li style="list-style-type:disc">增加精選作品入口。</li></ul><ul id="42264cd3-de9f-8095-8c9a-fa4bbadc614b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">提供快速導覽選單。</li></ul><p id="42264cd3-de9f-809b-a4fa-d3edd213ae49" class="" dir="auto"><strong>02｜ABOUT 自我介紹</strong></p><p id="42264cd3-de9f-80bc-811d-cdd4a72a7aec" class="" dir="auto"><strong>目標：呈現個人特色</strong></p><ul id="42264cd3-de9f-80a5-8381-d32021cbfd46" class="bulleted-list" dir="auto"><li style="list-style-type:disc">個人背景。</li></ul><ul id="42264cd3-de9f-8056-b3e9-f6aceee8ce89" class="bulleted-list" dir="auto"><li style="list-style-type:disc">專長與興趣。</li></ul><ul id="42264cd3-de9f-8045-b868-d9b47d9357c3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">經歷與技能。</li></ul><ul id="42264cd3-de9f-80e9-8e6b-e1c11e9e6847" class="bulleted-list" dir="auto"><li style="list-style-type:disc">個人價值觀。</li></ul><p id="42264cd3-de9f-801b-b775-d2184401aea2" class="" dir="auto"><strong>03｜PORTFOLIO 作品集</strong></p><p id="42264cd3-de9f-80f2-b6d3-dcafffea1e91" class="" dir="auto"><strong>目標：讓個人能力被看見</strong></p><p id="42264cd3-de9f-8022-8a58-d655adda7ca2" class="" dir="auto">規劃四大作品分類：</p><ul id="42264cd3-de9f-804b-9d6a-d38702034a57" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Dance：街舞及表演經歷。</li></ul><ul id="42264cd3-de9f-8034-a2bc-f6c60a4c41df" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Fashion：穿搭與服裝相關內容。</li></ul><ul id="42264cd3-de9f-80a4-a6ca-d5b5749f1039" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Art：繪畫及藝術創作。</li></ul><ul id="42264cd3-de9f-8065-9d34-c6bf98db38fe" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Content Creation：影音企劃、拍攝與剪輯。</li></ul><p id="42264cd3-de9f-8062-9913-dcff837f9dc3" class="" dir="auto"><strong>04｜CONTACT 聯絡入口</strong></p><p id="42264cd3-de9f-8054-9b41-d2ae51ddcf1a" class="" dir="auto"><strong>目標：建立明確的行動管道</strong></p><ul id="42264cd3-de9f-80b4-9e8c-ef0289ede5e3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">整合 Email。</li></ul><ul id="42264cd3-de9f-8018-9963-eacdfc601f26" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Instagram 社群連結。</li></ul><ul id="42264cd3-de9f-80db-a82c-f40db5a25407" class="bulleted-list" dir="auto"><li style="list-style-type:disc">合作洽談入口。</li></ul><ul id="42264cd3-de9f-8072-b142-e4323e3027d7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">建立行動呼籲按鈕（CTA）。</li></ul><p id="42264cd3-de9f-80bd-a56f-f9c4a969d0fc" class="" dir="auto"><strong>六、UI/UX 綜合分析與改善建議</strong></p><table id="42264cd3-de9f-80d4-9547-f466c8704b51" class="simple-table" dir="ltr"><tbody><tr id="42264cd3-de9f-80b6-bf9c-ce53a6635f26" dir="ltr"><td id="mV{M" class=""><strong>評估項目</strong></td><td id="lG@G" class=""><strong>目前表現</strong></td><td id="Xb&lt;l" class=""><strong>優先改善方向</strong></td></tr><tr id="42264cd3-de9f-8048-ad26-e05cdfb25236" dir="ltr"><td id="mV{M" class="">個人識別性</td><td id="lG@G" class="">良好</td><td id="Xb&lt;l" class="">建立一致視覺識別</td></tr><tr id="42264cd3-de9f-80e0-a095-c027dc7d34aa" dir="ltr"><td id="mV{M" class="">文字資訊層級</td><td id="lG@G" class="">尚可</td><td id="Xb&lt;l" class="">強化標題與內文差異</td></tr><tr id="42264cd3-de9f-8081-b116-dc88fe62b0e0" dir="ltr"><td id="mV{M" class="">圖像與作品展示</td><td id="lG@G" class="">有基礎</td><td id="Xb&lt;l" class="">增加作品縮圖</td></tr><tr id="42264cd3-de9f-8084-b0af-f154ea7aa19a" dir="ltr"><td id="mV{M" class="">導覽架構</td><td id="lG@G" class="">簡單清楚</td><td id="Xb&lt;l" class="">增加作品分類</td></tr><tr id="42264cd3-de9f-803e-98b3-dd7e7e5d095f" dir="ltr"><td id="mV{M" class="">資訊搜尋效率</td><td id="lG@G" class="">尚可</td><td id="Xb&lt;l" class="">增加分類及精選作品</td></tr><tr id="42264cd3-de9f-801e-8084-c97adb926521" dir="ltr"><td id="mV{M" class="">操作引導</td><td id="lG@G" class="">可再加強</td><td id="Xb&lt;l" class="">增加明確 CTA</td></tr><tr id="42264cd3-de9f-807e-8cde-fef2a90122ad" dir="ltr"><td id="mV{M" class="">目標受眾需求</td><td id="lG@G" class="">有基本介紹</td><td id="Xb&lt;l" class="">依訪客需求規劃內容</td></tr></tbody></table><p id="42264cd3-de9f-8065-8e03-c8fd2ae310e8" class="" dir="auto">以上為根據網站內容與資訊架構進行的質性分析，並非實際使用者測試結果。</p><p id="42264cd3-de9f-80b9-8dff-d88225cfb3c3" class="" dir="auto"><strong>七、AI 討論結論</strong></p><p id="42264cd3-de9f-805a-b128-d2268b37796f" class="" dir="auto">透過本次討論，我了解到 UI/UX 與視覺傳達設計具有高度相關性。視覺傳達設計透過文字、圖像、色彩、符號及版面編排傳遞訊息，而 UI/UX 則將這些設計概念應用於數位介面，進一步考量使用者的操作方式與整體體驗。</p><p id="42264cd3-de9f-8088-a424-eccbfafa813d" class="" dir="auto">其中，UI 延續視覺傳達設計中的色彩學、字體排版、構圖及視覺層級等概念，使數位介面具有一致性與辨識度；UX 則進一步結合資訊架構、使用者需求及互動流程，讓資訊不僅能被看見，也能被理解及有效使用。</p><p id="42264cd3-de9f-801b-aaf3-fccaea7c95f5" class="" dir="auto">因此，UI/UX 不只是網頁或軟體的介面設計，更是視覺傳達設計在數位時代中的延伸。設計者除了具備美感與視覺表現能力，也需要培養使用者思維，從受眾的角度思考如何讓資訊傳遞更加清楚、直覺且有效。</p><p id="42264cd3-de9f-80b6-a26a-ccff690cd7f8" class="" dir="auto"><strong>八、作品製作心得</strong></p><p id="42264cd3-de9f-80af-a1e6-f58280718260" class="" dir="auto">這次個人網站的製作，讓我重新思考如何透過網頁呈現自己的個人特色。原本希望網站能夠展示自己的興趣與經歷，因此選擇以 Fashion、Dancing、Art 等內容作為主要方向，並透過個人照片、文字及影音作品，呈現比較完整的自我介紹。</p><p id="42264cd3-de9f-80a6-b1be-f55542494d28" class="" dir="auto">在設計過程中，我發現個人網站不只是將資料放上網頁，更需要思考內容的分類、視覺風格及資訊呈現順序。尤其是當網站同時包含不同類型的興趣與作品時，如何讓整體畫面保持一致，又能清楚區分不同內容，是值得注意的地方。</p><p id="42264cd3-de9f-80dc-bacc-c176c7a048af" class="" dir="auto">透過這次製作，我也開始將個人網站視為一個可以持續更新的數位作品集。未來希望能加入更多創作、影音企劃及品牌合作經歷，讓網站不只是個人介紹，也能成為展示自身能力的平台。</p><p id="42264cd3-de9f-80b2-9958-e2d95e34cc68" class="" dir="auto"><strong>九、與 AI 討論心得</strong></p><p id="42264cd3-de9f-8006-aa16-d9b54a4d185b" class="" dir="auto">這次與 AI 討論 UI/UX，讓我從原本只認識 UI 和 UX 的基本定義，進一步理解兩者與視覺傳達設計之間的關聯。</p><p id="42264cd3-de9f-80b0-98db-fb5b491ce214" class="" dir="auto">我認為 AI 最有幫助的地方，是能夠將抽象的設計概念與實際作品結合。當我提供自己的 WordPress 網站後，AI 能夠從 UI 的視覺識別、排版及圖像配置，以及 UX 的資訊架構、瀏覽流程和使用者需求等面向進行分析，並提出具體的改善方向。</p><p id="42264cd3-de9f-8037-9495-d3a0f290c676" class="" dir="auto">透過來回討論，我也發現自己原本比較重視網站是否符合個人喜好及視覺風格，但較少從訪客的角度思考網站是否容易使用、能否快速找到需要的資訊。</p><p id="42264cd3-de9f-8003-a799-c9e2354b55b7" class="" dir="auto">不過，AI 提供的分析仍需要自行判斷與檢視，不能完全取代設計者的思考。尤其是網站的使用體驗，仍需要透過實際操作及使用者回饋才能得到更完整的了解。</p><p id="42264cd3-de9f-80d3-8389-da4491fe5c11" class="" dir="auto">這次經驗讓我體會到，AI 不只是協助產出內容的工具，也可以作為設計討論及發想的夥伴，幫助自己從不同角度檢視作品，進一步提升設計思考能力。</p><p id="42264cd3-de9f-8023-bcf2-de7280bc72b8" class="" dir="auto">
+</p><p id="42264cd3-de9f-8010-bc39-cbf9909d4536" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

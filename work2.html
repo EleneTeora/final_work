@@ -1,0 +1,819 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>可不可熟成茶行 視覺設計思考</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="3e164cd3-de9f-8035-863f-f0591f36b468" class="page sans"><header><h1 class="page-title" dir="auto">可不可熟成茶行 視覺設計思考</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><figure id="3e164cd3-de9f-8061-b36b-d89a8a954a0e" class="image" data-notion-image="%E5%8F%AF%E4%B8%8D%E5%8F%AF%E7%86%9F%E6%88%90%E8%8C%B6%E8%A1%8C%20%E8%A6%96%E8%A6%BA%E8%A8%AD%E8%A8%88%E6%80%9D%E8%80%83/EE1A9542-6995-4D57-B6A1-98083347864C.jpeg" dir="ltr"><a href="%E5%8F%AF%E4%B8%8D%E5%8F%AF%E7%86%9F%E6%88%90%E8%8C%B6%E8%A1%8C%20%E8%A6%96%E8%A6%BA%E8%A8%AD%E8%A8%88%E6%80%9D%E8%80%83/EE1A9542-6995-4D57-B6A1-98083347864C.jpeg"><img style="width:400px" src="%E5%8F%AF%E4%B8%8D%E5%8F%AF%E7%86%9F%E6%88%90%E8%8C%B6%E8%A1%8C%20%E8%A6%96%E8%A6%BA%E8%A8%AD%E8%A8%88%E6%80%9D%E8%80%83/EE1A9542-6995-4D57-B6A1-98083347864C.jpeg"/></a></figure><h1 id="3e164cd3-de9f-80f4-916d-d85c112329f0" class="" dir="auto"><strong>01｜案例介紹</strong></h1><p id="3e164cd3-de9f-8043-86dd-d05f0a4079d0" class="" dir="auto"><strong>品牌名稱</strong></p><p id="3e164cd3-de9f-809b-81ab-c80e1046d2e1" class="" dir="auto">可不可熟成茶行 KEBUKE Tea Co.</p><p id="3e164cd3-de9f-8007-bd4c-d131339a667b" class="" dir="auto"><strong>創立時間</strong></p><p id="3e164cd3-de9f-804c-8fb0-e9553d62403b" class="" dir="auto">2008 年</p><p id="3e164cd3-de9f-803f-b39b-eee8dbd22427" class="" dir="auto"><strong>品牌名稱</strong></p><p id="3e164cd3-de9f-80a3-8b57-c9105874d9b8" class="" dir="auto">「可不可」來自台語「喝乾無」的諧音，具有臺灣在地語言與生活感。</p><p id="3e164cd3-de9f-80db-969d-ec1570939def" class="" dir="auto"><strong>品牌核心概念</strong></p><p id="3e164cd3-de9f-8056-8538-f440766b635e" class="" dir="auto">「熟成」＋「茶行」＋「舊時代」</p><p id="3e164cd3-de9f-8026-b700-ff0d07b84ad9" class="" dir="auto">官方品牌故事以「時光旅行」與「回到舊時代的美好」為核心，將紅茶與過去的生活記憶連結，再用現代方式重新呈現。</p><p id="3e164cd3-de9f-80fd-ba99-db7665627224" class="" dir="auto"><strong>品牌特色</strong></p><ul id="3e164cd3-de9f-8057-a5d8-e9982a3e2bbe" class="bulleted-list" dir="auto"><li style="list-style-type:disc">臺灣在地文化</li></ul><ul id="3e164cd3-de9f-80f3-8839-d7c8ccda2f97" class="bulleted-list" dir="auto"><li style="list-style-type:disc">熟成茶概念</li></ul><ul id="3e164cd3-de9f-80e8-a33e-d7002cbae898" class="bulleted-list" dir="auto"><li style="list-style-type:disc">復古、古典美學</li></ul><ul id="3e164cd3-de9f-8012-ab25-cd50e3375980" class="bulleted-list" dir="auto"><li style="list-style-type:disc">茶行／洋行意象</li></ul><ul id="3e164cd3-de9f-80b2-bc18-f7d868830386" class="bulleted-list" dir="auto"><li style="list-style-type:disc">東西方文化融合</li></ul><ul id="3e164cd3-de9f-8031-a29f-e84579e3414a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">強烈且一致的品牌視覺</li></ul><ul id="3e164cd3-de9f-80c3-aa4b-fa7a7ded6100" class="bulleted-list" dir="auto"><li style="list-style-type:disc">透過命名、包裝、網站與空間建立完整品牌世界</li></ul><h1 id="3e164cd3-de9f-8026-9795-d4909eb69739" class="" dir="auto"><strong>02｜最具代表性的 3 款飲品</strong></h1><p id="3e164cd3-de9f-8072-a958-c44993f15edc" class="" dir="auto"><strong>① 熟成紅茶</strong></p><p id="3e164cd3-de9f-80ac-8715-f9066080db7f" class="" dir="auto">「熟成」幾乎就是可不可最重要的品牌關鍵字。</p><p id="3e164cd3-de9f-80e7-8543-f5529ec502c2" class="" dir="auto">官方將熟成紅茶描述為帶有濃穩果香的經典紅茶，目前也將它放在「乎乾・好茶 Classic」的核心品項中。</p><p id="3e164cd3-de9f-80b9-bf21-c33a4aeb4c23" class="" dir="auto"><strong>品牌意義</strong></p><p id="3e164cd3-de9f-8015-b1d9-c3c9f0fc607a" class="" dir="auto"><strong>熟成＝時間</strong></p><p id="3e164cd3-de9f-8023-a47f-e63e7a840695" class="" dir="auto">可不可把原本普通的「紅茶」，轉化成一種具有：</p><p id="3e164cd3-de9f-806f-9cd7-f47e3dd147ca" class="" dir="auto">時間 → 沉澱 → 熟成 → 品質</p><p id="3e164cd3-de9f-8016-9b2c-f7532cfc0849" class="" dir="auto">的品牌概念。</p><p id="3e164cd3-de9f-80b2-b0ea-d189f0add662" class="" dir="auto"><strong>② 白玉奶茶</strong></p><p id="3e164cd3-de9f-80cb-8ca2-c48b5db47668" class="" dir="auto"><strong>熟成奶茶 × 白玉珍珠</strong></p><p id="3e164cd3-de9f-800b-aa5f-d8e76f616809" class="" dir="auto">官方將它定位為「台灣經典招牌－珍珠奶茶」，在經典奶茶的基礎上加入白玉珍珠。</p><p id="3e164cd3-de9f-8090-bdb6-db3998882178" class="" dir="auto">它同時結合：</p><ul id="3e164cd3-de9f-8000-ad72-db5ee49d63df" class="bulleted-list" dir="auto"><li style="list-style-type:disc">臺灣珍珠奶茶文化</li></ul><ul id="3e164cd3-de9f-80d3-bc10-dd1f91ea622a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">可不可的熟成奶茶</li></ul><ul id="3e164cd3-de9f-8028-aed7-d93f58e89f53" class="bulleted-list" dir="auto"><li style="list-style-type:disc">白玉這個具有古典、東方感的命名</li></ul><p id="3e164cd3-de9f-802f-ae54-e212b1aeea08" class="" dir="auto">非常能代表可不可「<strong>臺灣文化＋古典美學</strong>」的特色。</p><p id="3e164cd3-de9f-8015-b1e4-c14d1aa1b989" class="" dir="auto"><strong>③ 熟成奶茶</strong></p><p id="3e164cd3-de9f-80da-8d73-c2a2b644f7bc" class="" dir="auto"><strong>熟成紅茶 × 濃醇乳香</strong></p><p id="3e164cd3-de9f-80a5-b97c-cc6f4b75ea85" class="" dir="auto">官方描述其特色為「熟成紅茶經時間慢釀」後，再融入濃醇乳香。</p><p id="3e164cd3-de9f-8035-b7d5-df10218e88bd" class="" dir="auto">它代表的是可不可如何把「熟成」這個品牌核心延伸到奶茶品項。</p><h1 id="3e164cd3-de9f-80ec-97a0-e6bff28a03a6" class="" dir="auto"><strong>03｜為什麼可不可特別使用「白玉」？</strong></h1><p id="3e164cd3-de9f-808c-8cec-c6deecaeb6b4" class="" dir="auto"><strong>白玉</strong></p><p id="3e164cd3-de9f-8067-b779-d31a2cb43110" class="" dir="auto">這個名稱本身就比「珍珠」更具有文化與想像空間。</p><p id="3e164cd3-de9f-8095-a89d-e1197024f717" class="" dir="auto"><strong>「白玉」帶來的聯想：玉石 → 溫潤 → 東方 → 古典 → 珍貴</strong></p><p id="3e164cd3-de9f-80f2-aaa7-f489a89e7c78" class="" dir="auto">因此「白玉」不只是食材名稱，也成為品牌語言的一部分。</p><p id="3e164cd3-de9f-80b3-aac9-d6aae02fbbf2" class="" dir="auto">它讓原本非常日常的：珍珠，產生更具有質感與文化感的聯想。</p><p id="3e164cd3-de9f-8062-8fb3-c8c91b134da9" class="" dir="auto">
+</p><p id="3e164cd3-de9f-8019-b267-c2472d37e64b" class="" dir="auto"><strong>白玉奶茶</strong></p><p id="3e164cd3-de9f-80e6-b7ca-e9ade1998325" class="" dir="auto">則更容易讓人聯想到：東方古典 × 溫潤質感 × 復古茶行</p><p id="3e164cd3-de9f-80b3-a2c8-e5a213bbcf0a" class="" dir="auto">與可不可整體品牌形象非常一致。</p><h1 id="3e164cd3-de9f-8076-b394-d82bcb645504" class="" dir="auto"><strong>04｜可不可的視覺設計</strong></h1><p id="3e164cd3-de9f-804c-9aec-fd11ee9ab7dc" class="" dir="auto"><strong>核心色彩</strong></p><p id="3e164cd3-de9f-80bd-888b-dbf4b7ce5a40" class="" dir="auto">可不可最具有辨識度的色彩組合：</p><p id="3e164cd3-de9f-8013-8f8c-d4e1e1e8e5c0" class="" dir="auto"><strong>深藍 × 米白 × 金色</strong></p><table id="3e164cd3-de9f-80ba-b536-fe949a702752" class="simple-table" dir="ltr"><tbody><tr id="3e164cd3-de9f-805d-846e-c85aa24e342e" dir="ltr"><td id="wo^s" class="" style="width:353.5px">深藍</td><td id="A&gt;TR" class="" style="width:353.5px">• 沉穩<br/>• 深邃<br/>• 歷史感<br/>• 海洋<br/>• 古典</td></tr><tr id="3e164cd3-de9f-80d1-b48d-d39872610ee7" dir="ltr"><td id="wo^s" class="" style="width:353.5px">米白</td><td id="A&gt;TR" class="" style="width:353.5px">• 老紙張<br/>• 古典印刷品<br/>• 溫暖<br/>• 懷舊<br/>• 復古</td></tr><tr id="3e164cd3-de9f-8070-8a92-c1c947d69b50" dir="ltr"><td id="wo^s" class="" style="width:353.5px">金色</td><td id="A&gt;TR" class="" style="width:353.5px">• 精緻<br/>• 珍貴<br/>• 古典<br/>• 品質<br/>• 徽章與老商標</td></tr></tbody></table><figure id="3e164cd3-de9f-8047-92a8-e87c796dc11c" class="image" data-notion-image="https://app.notion.com" dir="ltr"><a href="https://app.notion.com"><img src="https://app.notion.com"/></a></figure><h1 id="3e164cd3-de9f-8004-bfde-e7d299769e32" class="" dir="auto"><strong>05｜可不可的主要視覺元素</strong></h1><p id="3e164cd3-de9f-80a0-b73a-ff92636d6417" class="" dir="auto">從官方網站可以觀察到：</p><ul id="3e164cd3-de9f-80f0-9efb-ed97b64b74a5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">古典版畫</li></ul><ul id="3e164cd3-de9f-80bf-9318-d29f61983b26" class="bulleted-list" dir="auto"><li style="list-style-type:disc">鋼筆／雕版畫風格插畫</li></ul><ul id="3e164cd3-de9f-80fb-8240-e85069c06751" class="bulleted-list" dir="auto"><li style="list-style-type:disc">帆船</li></ul><ul id="3e164cd3-de9f-80ab-bde3-e4ecc88e1df5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">海洋</li></ul><ul id="3e164cd3-de9f-80eb-b2ea-c75a002edaa4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">地圖</li></ul><ul id="3e164cd3-de9f-800f-b861-e7fbea2bf4a8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">茶壺</li></ul><ul id="3e164cd3-de9f-80e9-8d15-d99583504f9e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">古典器皿</li></ul><ul id="3e164cd3-de9f-80f2-bc35-d1f5ab7e5007" class="bulleted-list" dir="auto"><li style="list-style-type:disc">細線框</li></ul><ul id="3e164cd3-de9f-8042-8610-c75cf43fb6e6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圓形徽章</li></ul><ul id="3e164cd3-de9f-802d-b1d7-d0edf789a328" class="bulleted-list" dir="auto"><li style="list-style-type:disc">英文襯線字體</li></ul><ul id="3e164cd3-de9f-80e0-9c78-e59fdb8d64a9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">深藍與米金配色</li></ul><p id="3e164cd3-de9f-803d-a35f-de674a1224d1" class="" dir="auto">這些元素共同營造出：</p><p id="3e164cd3-de9f-8040-b82b-c3bde348eb98" class="" dir="auto"><strong>「舊時代茶行／洋行」的視覺想像。</strong></p><h1 id="3e164cd3-de9f-8082-8787-eb98e5e7720d" class="" dir="auto"><strong>06｜為什麼東方＋西方元素不會突兀？</strong></h1><p id="3e164cd3-de9f-8052-8426-d3820825293f" class="" dir="auto">可不可同時使用：</p><p id="3e164cd3-de9f-8037-9ab3-e3ab04c8a591" class="" dir="auto"><strong>東方元素</strong></p><ul id="3e164cd3-de9f-8027-be11-d1de3d247272" class="bulleted-list" dir="auto"><li style="list-style-type:disc">可不可／台語</li></ul><ul id="3e164cd3-de9f-8058-ae6b-e00d351e0bb1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">臺灣茶</li></ul><ul id="3e164cd3-de9f-80a8-93cb-d6f06a273285" class="bulleted-list" dir="auto"><li style="list-style-type:disc">白玉</li></ul><ul id="3e164cd3-de9f-8077-a4b4-cc81b9227f48" class="bulleted-list" dir="auto"><li style="list-style-type:disc">茶壺</li></ul><ul id="3e164cd3-de9f-800c-ad31-e90786ad13d1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">茶文化</li></ul><ul id="3e164cd3-de9f-80dd-b58c-e91de27aa0d1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">在地地圖</li></ul><ul id="3e164cd3-de9f-805f-9dd0-e7f110d92859" class="bulleted-list" dir="auto"><li style="list-style-type:disc">人情味</li></ul><p id="3e164cd3-de9f-806e-b83a-c00fe6614dcf" class="" dir="auto"><strong>西方元素</strong></p><ul id="3e164cd3-de9f-8011-9667-f03abe81e5af" class="bulleted-list" dir="auto"><li style="list-style-type:disc">KEBUKE 英文字標</li></ul><ul id="3e164cd3-de9f-80d1-872e-d7dde33a8ee7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">英倫／歐陸古典排版</li></ul><ul id="3e164cd3-de9f-80ac-996d-d97ea3d4eef5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">帆船</li></ul><ul id="3e164cd3-de9f-80ca-8962-d8256bacdef6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">航海圖</li></ul><ul id="3e164cd3-de9f-80b5-bb7f-e48463d4bbd1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">洋行</li></ul><ul id="3e164cd3-de9f-802c-9fe6-cd3057031f48" class="bulleted-list" dir="auto"><li style="list-style-type:disc">古典版畫</li></ul><ul id="3e164cd3-de9f-8028-89a6-d9a8080559b7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">復古徽章</li></ul><p id="3e164cd3-de9f-8065-b874-c82dac0f0aff" class="" dir="auto">乍看之下，東西方元素似乎差異很大。</p><p id="3e164cd3-de9f-8055-a949-d7aa5eb67d28" class="" dir="auto">但可不可沒有直接把兩種文化「拼貼」在一起。</p><p id="3e164cd3-de9f-80e1-8491-c735061d1571" class="" dir="auto">而是利用：</p><p id="3e164cd3-de9f-8099-b9cf-f48aeaaf42f8" class="" dir="auto"><strong>復古 × 歷史 × 時間感</strong></p><p id="3e164cd3-de9f-80b6-8aec-ce8ba7d77687" class="" dir="auto">作為共同語言。</p><p id="3e164cd3-de9f-8027-9ff5-e8e0d5bb130e" class="" dir="auto">因此：</p><p id="3e164cd3-de9f-80a8-a773-dffbbbccdf99" class="" dir="auto"><strong>東方茶文化</strong></p><p id="3e164cd3-de9f-80d0-99b4-c70654f43938" class="" dir="auto">＋</p><p id="3e164cd3-de9f-803a-b218-e6d12518d3dd" class="" dir="auto"><strong>西方古典美學</strong></p><p id="3e164cd3-de9f-80a8-9ba6-cec7a4dfd584" class="" dir="auto">↓</p><p id="3e164cd3-de9f-80b7-a2a4-f69ad788d1b3" class="" dir="auto"><strong>形成統一的品牌世界觀</strong></p><h1 id="3e164cd3-de9f-801c-816f-c44343a6ffa6" class="" dir="auto"><strong>07｜可不可真正的核心：時間</strong></h1><p id="3e164cd3-de9f-8019-a5b3-eef62f7617ae" class="" dir="auto"><strong>「時間」是理解可不可品牌最重要的關鍵。</strong></p><p id="3e164cd3-de9f-8013-9486-c3180556e789" class="" dir="auto">因為很多看似不同的元素，都可以透過「時間」被串聯：</p><p id="3e164cd3-de9f-8064-a962-e70034f3eabf" class="" dir="auto">熟成<br/>↓<br/>時間沉澱<br/>↓<br/>舊時代<br/>↓<br/>歷史<br/>↓<br/>茶行<br/>↓<br/>洋行<br/>↓<br/>航海<br/>↓<br/>臺灣茶外銷</p><h1 id="3e164cd3-de9f-80a9-b7a9-dc74268b7a27" class="" dir="auto"><strong>08｜從可不可聯想到清末臺灣茶業史</strong></h1><p id="3e164cd3-de9f-807a-a3d7-ebaeeb273adb" class="" dir="auto">在觀察可不可的：</p><ul id="3e164cd3-de9f-80e5-9432-e0958c7965ec" class="bulleted-list" dir="auto"><li style="list-style-type:disc">茶行</li></ul><ul id="3e164cd3-de9f-80d1-bd1a-d7fe07e79487" class="bulleted-list" dir="auto"><li style="list-style-type:disc">洋行</li></ul><ul id="3e164cd3-de9f-8023-971b-f12cf0d36530" class="bulleted-list" dir="auto"><li style="list-style-type:disc">帆船</li></ul><ul id="3e164cd3-de9f-80d4-a699-eebc33faf666" class="bulleted-list" dir="auto"><li style="list-style-type:disc">海洋</li></ul><ul id="3e164cd3-de9f-8021-9817-d8d6dfdcf36f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">地圖</li></ul><ul id="3e164cd3-de9f-80e1-836b-c7e17958c485" class="bulleted-list" dir="auto"><li style="list-style-type:disc">古典版畫</li></ul><p id="3e164cd3-de9f-8063-a579-dbe509c5ef41" class="" dir="auto">後，我聯想到：<strong>19 世紀清末臺灣茶葉外銷的歷史。</strong></p><p id="3e164cd3-de9f-8029-9eb2-f7664d740419" class="" dir="auto">19 世紀中後期，臺灣茶葉逐漸成為重要出口商品。</p><p id="3e164cd3-de9f-8039-9de2-f8512ce28fff" class="" dir="auto">尤其在淡水開港之後，外商進入臺灣，茶葉開始透過：</p><p id="3e164cd3-de9f-8030-8222-f9fe8efa8e5d" class="" dir="auto"><strong>茶農 → 茶行 → 洋行 → 港口 → 海外市場</strong></p><p id="3e164cd3-de9f-809a-a1d0-c889b31c3c72" class="" dir="auto">的貿易體系走向世界。</p><h1 id="3e164cd3-de9f-80ba-b529-c842ae1af900" class="" dir="auto"><strong>09｜AI 對話重點節錄</strong></h1><p id="3e164cd3-de9f-80cd-89b2-d2f12d7d9138" class="" dir="auto"><strong>Q1｜為什麼可不可能融合東方與西方元素？</strong></p><p id="3e164cd3-de9f-80b4-b8b6-f65172ef16ef" class="" dir="auto"><strong>我的提問：</strong></p><p id="3e164cd3-de9f-804c-9f50-d980a97d017f" class="" dir="auto">可不可將大量東方意象跟西方古典風情做融合，為什麼身為顧客不會感到突兀或不和諧，反而覺得很有質感？</p><p id="3e164cd3-de9f-8098-90f1-cdcb87c0f4bc" class="" dir="auto"><strong>AI 重點回答：</strong></p><p id="3e164cd3-de9f-80cb-b929-fa479b8f12c1" class="" dir="auto">可不可並不是單純把東方與西方元素混在一起，而是透過「復古、古典、歷史、時間感」將兩者統一。</p><p id="3e164cd3-de9f-8061-b3d6-cc4a404d8b7a" class="" dir="auto">例如：</p><p id="3e164cd3-de9f-8009-bd4f-ee1e6b56ec03" class="" dir="auto">可不可／台語／臺灣茶<br/>×<br/>KEBUKE／帆船／洋行／古典版畫</p><p id="3e164cd3-de9f-806c-855e-df2e5b0d8ddd" class="" dir="auto">最後都被放進同一套：</p><p id="3e164cd3-de9f-80ec-998e-f8603af674bf" class="" dir="auto"><strong>深藍 × 米金 × 復古排版 × 古典插畫</strong></p><p id="3e164cd3-de9f-8017-beda-d36e94a4f7a6" class="" dir="auto">因此消費者看到的是一個完整的品牌世界，而不是文化元素的拼貼。</p><p id="3e164cd3-de9f-8090-9e06-c395f49f196a" class="" dir="auto">
+</p><p id="3e164cd3-de9f-804e-95b7-cf032ac301f6" class="" dir="auto"><strong>Q2｜為什麼可不可會讓人聯想到「歷史」？</strong></p><p id="3e164cd3-de9f-8091-971d-dd4037a8ff5f" class="" dir="auto"><strong>AI 重點回答：</strong></p><p id="3e164cd3-de9f-805b-83e5-f8d88c59d61c" class="" dir="auto">可不可從「熟成」開始建立時間感。</p><p id="3e164cd3-de9f-8016-8201-e3ca99f520d9" class="" dir="auto">熟成 → 時間 → 沉澱 → 舊時代 → 茶行 → 歷史</p><p id="3e164cd3-de9f-803c-a7dc-fcd1ed2dc774" class="" dir="auto">因此「復古」並不只是視覺風格，而是品牌核心概念的一部分。</p><p id="3e164cd3-de9f-804b-8439-e59f2ef204de" class="" dir="auto">
+</p><p id="3e164cd3-de9f-80a3-b84c-d1e194f74fd2" class="" dir="auto"><strong>Q3｜為什麼可不可的帆船很有意義？</strong></p><p id="3e164cd3-de9f-8024-af28-d0a9c632d9cf" class="" dir="auto"><strong>AI 重點回答：</strong></p><p id="3e164cd3-de9f-8098-bdb8-f3047c335590" class="" dir="auto">帆船可以連結：</p><p id="3e164cd3-de9f-80dd-bcfb-c724c29879b6" class="" dir="auto">茶葉 → 航海 → 貿易 → 洋行 → 國際市場</p><p id="3e164cd3-de9f-8082-b8a5-e92c440df015" class="" dir="auto">而臺灣茶在清末確實曾透過淡水港與帆船出口海外。</p><p id="3e164cd3-de9f-805e-9399-c349f172e80c" class="" dir="auto">因此帆船這個視覺符號，與臺灣茶的歷史產生了有趣的呼應。</p><p id="3e164cd3-de9f-807c-8c7c-d0abf5fcd69e" class="" dir="auto">
+</p><p id="3e164cd3-de9f-80aa-aec5-ccb507a4b716" class="" dir="auto"><strong>Q4｜可不可是不是和清末臺灣茶葉外銷史有關？</strong></p><p id="3e164cd3-de9f-80ea-841c-f907c4d9dac6" class="" dir="auto"><strong>AI 重點回答：</strong></p><p id="3e164cd3-de9f-8009-bc71-cb83b57ce849" class="" dir="auto">不能直接認定可不可就是以清末茶業史作為設計來源，因為目前沒有找到官方明確證據。</p><p id="3e164cd3-de9f-800f-94ca-fb431f745c36" class="" dir="auto">但是：</p><p id="3e164cd3-de9f-801e-9c11-db65f5c7db72" class="" dir="auto"><strong>可不可所創造的「復古茶行」視覺，與清末臺灣茶透過洋行、港口與帆船走向世界的歷史場景高度呼應。</strong></p><p id="3e164cd3-de9f-80b2-ba94-f87e14d6acb0" class="" dir="auto">因此可以將兩者作為一種<strong>文化與視覺上的聯想</strong>。</p><h1 id="3e164cd3-de9f-8010-8f00-d3ab2a29adad" class="" dir="auto">生成圖卡</h1><figure id="3e164cd3-de9f-80d5-ade7-ed8a637a2165" class="image" data-notion-image="%E5%8F%AF%E4%B8%8D%E5%8F%AF%E7%86%9F%E6%88%90%E8%8C%B6%E8%A1%8C%20%E8%A6%96%E8%A6%BA%E8%A8%AD%E8%A8%88%E6%80%9D%E8%80%83/15687F56-9033-4053-84D5-09CAD6E6CA67.png" dir="ltr"><a href="%E5%8F%AF%E4%B8%8D%E5%8F%AF%E7%86%9F%E6%88%90%E8%8C%B6%E8%A1%8C%20%E8%A6%96%E8%A6%BA%E8%A8%AD%E8%A8%88%E6%80%9D%E8%80%83/15687F56-9033-4053-84D5-09CAD6E6CA67.png"><img style="width:400px" src="%E5%8F%AF%E4%B8%8D%E5%8F%AF%E7%86%9F%E6%88%90%E8%8C%B6%E8%A1%8C%20%E8%A6%96%E8%A6%BA%E8%A8%AD%E8%A8%88%E6%80%9D%E8%80%83/15687F56-9033-4053-84D5-09CAD6E6CA67.png"/></a></figure><h1 id="3e164cd3-de9f-800a-97d8-e81cbf41f9b5" class="" dir="auto">與AI對話連結</h1><figure id="3e164cd3-de9f-80ad-aabf-d2d9954aa6a2" dir="ltr"><div class="source"><a href="https://chatgpt.com/share/6aafe81a-b124-83ee-94fe-3c7a075f43f4" data-notion-file="https://chatgpt.com/share/6aafe81a-b124-83ee-94fe-3c7a075f43f4" data-notion-file-alias="6aafe81a-b124-83ee-94fe-3c7a075f43f4">6aafe81a-b124-83ee-94fe-3c7a075f43f4</a></div></figure><h1 id="3e164cd3-de9f-80f4-8203-c420874b95e1" class="" dir="auto">心得</h1><p id="3e164cd3-de9f-80b1-9df1-d56d31ab2915" class="" dir="auto">我選擇了一個品牌視覺上非常突出有特色的手搖品牌——可不可熟成茶行，我認為他跳脫一般手搖店追求年輕化、鮮豔、繽紛的思維，反其道選擇了深藍、米白、金色等較為低調、低飽和的主色調，在一眾飲料店中脫穎而出。</p><p id="3e164cd3-de9f-80d5-a545-c3aac1a1d1a7" class="" dir="auto">我很喜歡跟AI討論後得出，可不可熟成茶行以「歷史故事性」、「古典韻味」貫穿品牌設計，解釋了我原本對可不可將東西方兩種風格融合卻不感到突兀的疑惑，也在討論過程中激發出我的發現：可不可的品牌設計讓我想到台灣清朝時期，茶葉外銷成為第一大商品的輝煌過去。但AI沒有一味認同我的觀點，搜集資料後發現可不可官方並沒有說過品牌以此歷史作為靈感發想，但也是一個有趣的發現。</p><p id="3e164cd3-de9f-806b-bc31-d51e738ca55a" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

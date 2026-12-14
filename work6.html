@@ -1,0 +1,814 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>從《Cheers, Macau!》到台灣在地文化融合設計</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="41364cd3-de9f-80e1-9dd8-dc7c2cc66399" class="page sans"><header><h1 class="page-title" dir="auto"><strong>從《Cheers, Macau!》到台灣在地文化融合設計</strong></h1><p class="page-description" dir="auto"></p></header><div class="page-body"><figure id="41364cd3-de9f-8042-bfa6-e50f47d92a3c" dir="ltr"><div class="source"><a href="https://chatgpt.com/share/6af190e5-b420-83ee-b078-09d72e0a84ae?ogimg=plain" data-notion-file="https://chatgpt.com/share/6af190e5-b420-83ee-b078-09d72e0a84ae?ogimg=plain" data-notion-file-alias="6af190e5-b420-83ee-b078-09d72e0a84ae?ogimg=plain">6af190e5-b420-83ee-b078-09d72e0a84ae?ogimg=plain</a></div></figure><figure id="41364cd3-de9f-8008-b6b6-d95c4efe5a11" class="image" data-notion-image="%E5%BE%9E%E3%80%8ACheers,%20Macau!%E3%80%8B%E5%88%B0%E5%8F%B0%E7%81%A3%E5%9C%A8%E5%9C%B0%E6%96%87%E5%8C%96%E8%9E%8D%E5%90%88%E8%A8%AD%E8%A8%88/342D6300-B551-461D-8772-7642FF1C1A22.png" dir="ltr"><a href="%E5%BE%9E%E3%80%8ACheers,%20Macau!%E3%80%8B%E5%88%B0%E5%8F%B0%E7%81%A3%E5%9C%A8%E5%9C%B0%E6%96%87%E5%8C%96%E8%9E%8D%E5%90%88%E8%A8%AD%E8%A8%88/342D6300-B551-461D-8772-7642FF1C1A22.png"><img style="width:439px" src="%E5%BE%9E%E3%80%8ACheers,%20Macau!%E3%80%8B%E5%88%B0%E5%8F%B0%E7%81%A3%E5%9C%A8%E5%9C%B0%E6%96%87%E5%8C%96%E8%9E%8D%E5%90%88%E8%A8%AD%E8%A8%88/342D6300-B551-461D-8772-7642FF1C1A22.png"/></a></figure><p id="41364cd3-de9f-8008-8af4-ff6ac54761cd" class="" dir="auto"><strong>一、設計賞析：2026 台北設計獎作品《Cheers, Macau!》</strong></p><p id="41364cd3-de9f-801c-8671-f41b2f975857" class="" dir="auto"><strong>1. 作品介紹</strong></p><p id="41364cd3-de9f-808e-8b7b-eb6e8ebdf0b3" class="" dir="auto">《Cheers, Macau!》（乾杯吧，澳門！）是一件以啤酒罐為主要載體的視覺設計作品，透過包裝設計將澳門的歷史文化與東西方美學融合。</p><p id="41364cd3-de9f-80b1-bd7c-f71ec91a5440" class="" dir="auto">作品最吸引人的地方，是將原本具有西方飲食文化代表性的啤酒罐，轉化為承載東方傳統藝術與地方文化的媒介。</p><p id="41364cd3-de9f-8042-a8f4-cbff8e7fb439" class="" dir="auto"><strong>2. 作品的視覺特色</strong></p><ul id="41364cd3-de9f-80d1-87e6-ddf3c85d3ac1" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>青花瓷元素：</strong> 運用傳統青花瓷的藍白色彩與紋樣，呈現東方陶瓷美學。</li></ul><ul id="41364cd3-de9f-80a6-9f0e-c1deee70f708" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>水墨藝術：</strong> 將水墨山水的筆觸融入包裝，營造東方藝術氛圍。</li></ul><ul id="41364cd3-de9f-80fe-ab15-e92b2a7c1fb0" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>書法文字：</strong> 運用具有流動感的書法筆觸，增加視覺張力。</li></ul><ul id="41364cd3-de9f-801d-944c-f56617cd0ac3" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>葡萄牙文化：</strong> 融入葡萄牙瓷磚的裝飾圖樣，呼應澳門的殖民歷史與文化背景。</li></ul><ul id="41364cd3-de9f-8014-8111-e827bf8f01fb" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>地方意象：</strong> 透過荷花、詩句等元素，呈現澳門的文化特色。</li></ul><ul id="41364cd3-de9f-80c3-90eb-dc78718b707c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>金色裝飾：</strong> 利用金色潑灑效果增加層次，使傳統元素具有現代感。</li></ul><p id="41364cd3-de9f-8036-ab08-de2870c5ce76" class="" dir="auto"><strong>3. 為什麼這件作品有特色？</strong></p><p id="41364cd3-de9f-8013-b087-f8f19b18f755" class="" dir="auto">這件作品並不是單純把東方圖案貼到西方啤酒罐上，而是利用一個日常生活中的物件，重新詮釋地方文化。</p><p id="41364cd3-de9f-80cf-811e-f58bd0a22b40" class="" dir="auto">其設計價值可以從以下幾個面向理解：</p><ol type="1" id="41364cd3-de9f-80b7-a374-f6f881ff8885" class="numbered-list" start="1" dir="auto"><li><strong>文化融合：</strong> 將東方與西方的視覺語言整合在同一個設計載體上。</li></ol><ol type="1" id="41364cd3-de9f-808d-af74-d0eac4e9e517" class="numbered-list" start="2" dir="auto"><li><strong>地方特色：</strong> 透過文化符號呈現澳門獨特的歷史背景。</li></ol><ol type="1" id="41364cd3-de9f-80ea-8908-cda2a3423d14" class="numbered-list" start="3" dir="auto"><li><strong>媒介轉化：</strong> 將傳統藝術轉化為現代商品包裝。</li></ol><ol type="1" id="41364cd3-de9f-80ca-b3e6-e0420c3dd306" class="numbered-list" start="4" dir="auto"><li><strong>生活應用：</strong> 讓文化不只存在於博物館或歷史建築，也能出現在日常生活中。</li></ol><ol type="1" id="41364cd3-de9f-802a-b22b-cbf4e44f0305" class="numbered-list" start="5" dir="auto"><li><strong>視覺創新：</strong> 透過材質、色彩與圖像的搭配，創造傳統與現代之間的對話。</li></ol><p id="41364cd3-de9f-807f-a625-fcb0efd94d24" class="" dir="auto"><strong>二、從作品延伸：視覺傳達設計的核心價值</strong></p><p id="41364cd3-de9f-808d-a666-d323e257f8ef" class="" dir="auto">透過《Cheers, Macau!》可以發現，視覺傳達設計不只是讓物品變得美觀，更重要的是透過視覺形式傳遞訊息、文化與情感。</p><p id="41364cd3-de9f-809d-8091-f7be41980ab6" class="" dir="auto"><strong>設計可以傳遞什麼？</strong></p><table id="41364cd3-de9f-80d4-a6e5-f183d123d970" class="simple-table" dir="ltr"><tbody><tr id="41364cd3-de9f-80bb-ac1d-f87a78e7227c" dir="ltr"><td id="LFrw" class=""><strong>面向</strong></td><td id="}jUI" class=""><strong>設計所扮演的角色</strong></td></tr><tr id="41364cd3-de9f-8061-8513-e94e8b3b5d3a" dir="ltr"><td id="LFrw" class="">文化</td><td id="}jUI" class="">讓地方文化透過視覺符號被理解與認識</td></tr><tr id="41364cd3-de9f-80d9-9d60-c44565294284" dir="ltr"><td id="LFrw" class="">歷史</td><td id="}jUI" class="">將過去的歷史轉化為當代設計語言</td></tr><tr id="41364cd3-de9f-80d4-9758-c9183b9e0844" dir="ltr"><td id="LFrw" class="">情感</td><td id="}jUI" class="">透過圖像、色彩與造型引起情感共鳴</td></tr><tr id="41364cd3-de9f-8039-a1ed-e8ad76fe73ee" dir="ltr"><td id="LFrw" class="">應用</td><td id="}jUI" class="">讓設計融入生活，增加實用性</td></tr><tr id="41364cd3-de9f-8055-8b2c-c4d2a4ed8ed1" dir="ltr"><td id="LFrw" class="">創新</td><td id="}jUI" class="">重新詮釋傳統元素，創造新的視覺體驗</td></tr></tbody></table><p id="41364cd3-de9f-800e-9b7d-eb782db39936" class="" dir="auto"><strong>核心觀察</strong></p><p id="41364cd3-de9f-8099-92ef-c7e8ef9f5ff4" class="" dir="auto">一件好的文化設計，不一定要直接呈現大量文化符號，而是應該找到文化與產品之間合理的連結。</p><p id="41364cd3-de9f-80f4-ae7a-db217d4c21e7" class="" dir="auto">例如：</p><ul id="41364cd3-de9f-80e2-946f-c45a75b7796e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">啤酒罐 × 澳門中西文化</li></ul><ul id="41364cd3-de9f-8088-b016-ecb3ddb1c9d5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">茶具 × 台灣茶文化與歷史港口</li></ul><ul id="41364cd3-de9f-803c-bea6-c94c92db9e11" class="bulleted-list" dir="auto"><li style="list-style-type:disc">日常用品 × 地方特色與生活記憶</li></ul><p id="41364cd3-de9f-8013-867a-d1abfcd3f16f" class="" dir="auto"><strong>設計的重點不是把文化元素放進產品，而是讓產品本身成為文化故事的一部分。</strong></p><p id="41364cd3-de9f-8022-b488-d5d2c2ad21ea" class="" dir="auto"><strong>三、創意延伸：如果將這種設計方式運用在台灣？</strong></p><p id="41364cd3-de9f-8081-b11c-d7c165e02d73" class="" dir="auto"><strong>1. 發想方向</strong></p><p id="41364cd3-de9f-80f8-bcbd-dc680571d782" class="" dir="auto">觀察《Cheers, Macau!》後，我們開始思考：</p><p id="41364cd3-de9f-8039-b401-db2257306bec" class="" dir="auto">如果要在台灣進行類似的文化融合設計，是否也能找到一個具有東西方文化交流歷史的地方，並透過日常物件呈現其文化特色？</p><p id="41364cd3-de9f-80b2-8955-d5da57ee457d" class="" dir="auto">因此，討論的重點從單純的台灣代表性元素，轉向具有歷史文化交融背景的地區。</p><p id="41364cd3-de9f-8027-bb78-cb1e92c4fff0" class="" dir="auto"><strong>2. 台灣適合發展的地方</strong></p><p id="41364cd3-de9f-803a-8991-e9f76a6a0da8" class="" dir="auto"><strong>A. 淡水</strong></p><p id="41364cd3-de9f-808a-88df-d8b6932a3895" class="" dir="auto"><strong>文化背景：</strong></p><ul id="41364cd3-de9f-809d-b246-fb46f97c2f70" class="bulleted-list" dir="auto"><li style="list-style-type:disc">曾是台灣重要的國際貿易港口。</li></ul><ul id="41364cd3-de9f-8068-bfca-c0af137e794c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">開港通商後，與西方國家產生密切交流。</li></ul><ul id="41364cd3-de9f-80df-9ae9-d6dc82fe864f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">留有紅毛城、英國領事官邸、淡水禮拜堂等歷史建築。</li></ul><ul id="41364cd3-de9f-80b4-80c6-ff402cffe40c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">曾經是台灣茶葉出口的重要據點。</li></ul><p id="41364cd3-de9f-80a1-9803-d95d3e4cebc8" class="" dir="auto"><strong>可以運用的文化元素：</strong></p><ul id="41364cd3-de9f-8013-bf8d-f04fa6a79fc8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">西方建築與古典裝飾。</li></ul><ul id="41364cd3-de9f-80dd-bbb6-c376241ec71c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">中國傳統陶瓷與綠釉。</li></ul><ul id="41364cd3-de9f-8029-93c0-fc59c1a42e33" class="bulleted-list" dir="auto"><li style="list-style-type:disc">淡水河、觀音山與河口夕照。</li></ul><ul id="41364cd3-de9f-802a-a4be-f98368817097" class="bulleted-list" dir="auto"><li style="list-style-type:disc">茶葉貿易與港口文化。</li></ul><p id="41364cd3-de9f-800c-9d85-fd24e7488fbb" class="" dir="auto"><strong>設計特色：</strong><br/>淡水本身就具有中西文化交融的歷史脈絡，可以透過西方器物造型搭配東方陶瓷工藝，呈現其文化特色。</p><p id="41364cd3-de9f-8043-8398-d2e9fbe4a4d7" class="" dir="auto"><strong>B. 台南／安平</strong></p><p id="41364cd3-de9f-80ce-87aa-db702df7aadc" class="" dir="auto"><strong>文化背景：</strong></p><ul id="41364cd3-de9f-807d-bd05-da6022ea5bf0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">曾受到荷蘭殖民時期的影響。</li></ul><ul id="41364cd3-de9f-803f-b25c-d0ac9f6e02a2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">具有豐富的閩南文化與傳統工藝。</li></ul><ul id="41364cd3-de9f-809d-95c9-ee5453e94734" class="bulleted-list" dir="auto"><li style="list-style-type:disc">廟宇、街屋與歷史建築呈現多元文化交會。</li></ul><p id="41364cd3-de9f-80e4-8a6d-fde7278c1f0b" class="" dir="auto"><strong>可以運用的文化元素：</strong></p><ul id="41364cd3-de9f-80b2-9ced-dcd89b16aec1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">荷蘭歷史建築。</li></ul><ul id="41364cd3-de9f-8024-a7ee-ce67aa7bf6fb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">閩南傳統建築。</li></ul><ul id="41364cd3-de9f-8021-94a1-e2c687e56800" class="bulleted-list" dir="auto"><li style="list-style-type:disc">交趾陶、剪黏與廟宇裝飾。</li></ul><ul id="41364cd3-de9f-8030-aec6-c37876f150ab" class="bulleted-list" dir="auto"><li style="list-style-type:disc">傳統花磚與地方圖騰。</li></ul><p id="41364cd3-de9f-8090-a67c-e341c2585636" class="" dir="auto"><strong>設計特色：</strong><br/>可以透過西方建築語彙與台灣傳統工藝結合，呈現歷史層次與地方特色。</p><p id="41364cd3-de9f-809f-b14c-cde889064bd0" class="" dir="auto"><strong>C. 基隆</strong></p><p id="41364cd3-de9f-8086-bbd8-da0dec1bfbb2" class="" dir="auto"><strong>文化背景：</strong></p><ul id="41364cd3-de9f-808a-a250-d8bd47422d1d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">具有重要的國際港口歷史。</li></ul><ul id="41364cd3-de9f-8023-b26f-ef0899c20eeb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">曾受到西班牙、荷蘭、日本等不同時期的歷史影響。</li></ul><ul id="41364cd3-de9f-8016-a688-c908ac1273d6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">海洋文化與港口生活是地方特色。</li></ul><p id="41364cd3-de9f-8098-9c5c-ea7c82054cdc" class="" dir="auto"><strong>可以運用的文化元素：</strong></p><ul id="41364cd3-de9f-806e-8ddf-edda92fc51b9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">港口、船舶與貨櫃。</li></ul><ul id="41364cd3-de9f-8012-a7e7-c1b653d11dcb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">海洋生物與漁業文化。</li></ul><ul id="41364cd3-de9f-809b-ab0c-c8ec778663ad" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不同時期的港口建築。</li></ul><ul id="41364cd3-de9f-803a-b80e-db4c1781502a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">海洋色彩與工業設計語彙。</li></ul><p id="41364cd3-de9f-80e8-aca4-d326661a4a2f" class="" dir="auto"><strong>設計特色：</strong><br/>可以將國際港口的現代感與海洋文化結合，發展具有工業風格與地方故事的設計。</p><p id="41364cd3-de9f-808e-8dc2-d7c4e04d2376" class="" dir="auto"><strong>D. 高雄</strong></p><p id="41364cd3-de9f-8086-863e-dfe6174dbfc6" class="" dir="auto"><strong>文化背景：</strong></p><ul id="41364cd3-de9f-802f-8521-dc0c5d96f6c7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">具有重要的工業與國際港口發展歷史。</li></ul><ul id="41364cd3-de9f-8061-80fa-cbb80f3a28e6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">同時存在漁村、廟宇、工業區與現代都市文化。</li></ul><ul id="41364cd3-de9f-802b-b145-c50926419edc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">港口與城市發展密切相關。</li></ul><p id="41364cd3-de9f-80e1-8c98-e0dc31db250d" class="" dir="auto"><strong>可以運用的文化元素：</strong></p><ul id="41364cd3-de9f-8081-ba2b-c2a8b217aee9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">貨櫃與港口工業。</li></ul><ul id="41364cd3-de9f-80e1-8579-ec11c1f11547" class="bulleted-list" dir="auto"><li style="list-style-type:disc">漁村文化與海洋意象。</li></ul><ul id="41364cd3-de9f-8030-bdf5-cf2715a79e80" class="bulleted-list" dir="auto"><li style="list-style-type:disc">傳統廟宇裝飾。</li></ul><ul id="41364cd3-de9f-8086-bf0d-f091b9c06939" class="bulleted-list" dir="auto"><li style="list-style-type:disc">現代城市建築。</li></ul><p id="41364cd3-de9f-80ff-8bff-e9fef92838f2" class="" dir="auto"><strong>設計特色：</strong><br/>可以透過工業材料與傳統文化元素的碰撞，呈現高雄獨特的城市性格。</p><p id="41364cd3-de9f-8035-805a-da85f554e420" class="" dir="auto"><strong>四、初步方向比較</strong></p><table id="41364cd3-de9f-8063-b156-e5c8116695ae" class="simple-table" dir="ltr"><tbody><tr id="41364cd3-de9f-80dc-a49f-e738edcef927" dir="ltr"><td id="OlAo" class=""><strong>地區</strong></td><td id="PCAm" class=""><strong>文化融合特色</strong></td><td id="NktQ" class=""><strong>可發展的設計方向</strong></td></tr><tr id="41364cd3-de9f-8013-8f64-f1849e217cf6" dir="ltr"><td id="OlAo" class="">淡水</td><td id="PCAm" class="">中西文化、茶葉貿易、港口歷史</td><td id="NktQ" class="">西方器物 × 東方陶瓷</td></tr><tr id="41364cd3-de9f-80cf-8fcc-e57643ca11a3" dir="ltr"><td id="OlAo" class="">台南／安平</td><td id="PCAm" class="">荷蘭歷史、閩南文化、傳統工藝</td><td id="NktQ" class="">西方建築 × 台灣傳統工藝</td></tr><tr id="41364cd3-de9f-8092-8b7a-e425311a8fd4" dir="ltr"><td id="OlAo" class="">基隆</td><td id="PCAm" class="">國際港口、海洋文化、殖民歷史</td><td id="NktQ" class="">工業設計 × 海洋文化</td></tr><tr id="41364cd3-de9f-8086-b3f9-e988f6e12238" dir="ltr"><td id="OlAo" class="">高雄</td><td id="PCAm" class="">工業港口、漁村文化、現代城市</td><td id="NktQ" class="">工業材料 × 傳統文化</td></tr></tbody></table><p id="41364cd3-de9f-8085-a618-f73a5790e1da" class="" dir="auto"><strong>初步結論</strong></p><p id="41364cd3-de9f-80a5-ab87-ef4132e504da" class="" dir="auto">相較於其他地區，淡水具有相當明確的中西文化交流脈絡，且茶葉貿易、陶瓷工藝與歷史建築之間存在可以延伸的設計關係。</p><p id="41364cd3-de9f-806a-8aa3-c16fd72b9814" class="" dir="auto">因此，淡水成為後續創意發展時值得優先考慮的地點。</p><p id="41364cd3-de9f-8093-b140-ede30bc44c62" class="" dir="auto"><strong>五、討論結論與設計思考</strong></p><p id="41364cd3-de9f-802b-b3c8-d0a6e48d063c" class="" dir="auto"><strong>1. 從澳門到台灣的設計邏輯</strong></p><p id="41364cd3-de9f-8092-95e4-db1de8a26e19" class="" dir="auto">這次討論的核心，是從《Cheers, Macau!》的成功設計方式出發，思考如何將同樣的概念轉化為台灣在地文化設計。</p><p id="41364cd3-de9f-8069-8c02-d8e29263ad0c" class="" dir="auto">整體思考脈絡如下：</p><p id="41364cd3-de9f-80ad-b8f2-eb6dc86fefed" class="" dir="auto"><strong>得獎作品賞析</strong><br/>→ 分析東西方文化融合的方式<br/>→ 理解日常物件如何承載文化<br/>→ 尋找台灣具有文化交流背景的地區<br/>→ 比較不同地區的歷史與視覺特色<br/>→ 初步聚焦淡水作為設計發展方向</p><p id="41364cd3-de9f-8047-aa13-c13c0e42d668" class="" dir="auto"><strong>2. 重要設計原則</strong></p><ul id="41364cd3-de9f-8074-bbd8-dd1fdfed8231" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不只是堆疊文化符號，而是找到文化之間的歷史關係。</li></ul><ul id="41364cd3-de9f-8049-8b95-c2b141de63d4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不只是複製傳統，而是將傳統元素轉化為當代設計語言。</li></ul><ul id="41364cd3-de9f-80f2-af31-c99f3a066431" class="bulleted-list" dir="auto"><li style="list-style-type:disc">選擇具有日常使用情境的物件，讓文化進入生活。</li></ul><ul id="41364cd3-de9f-80f4-9ab0-ea4d4c12662b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">透過造型、材質、色彩與裝飾，建立一致的設計敘事。</li></ul><ul id="41364cd3-de9f-807f-9cda-c5f104a69c06" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓產品本身具有地方故事，而不只是外觀上的裝飾。</li></ul><p id="41364cd3-de9f-8068-bc0d-cc726ded0356" class="" dir="auto"><strong>3. 最終方向</strong></p><p id="41364cd3-de9f-80f5-8549-dcb167162958" class="" dir="auto">本次討論初步確立：</p><p id="41364cd3-de9f-800a-9e1c-ed52091ce51f" class="" dir="auto"><strong>以淡水作為地方文化背景，探索東西方器物造型與台灣傳統工藝結合的設計可能性。</strong></p><p id="41364cd3-de9f-800e-bf4a-df6d470ad79c" class="" dir="auto">淡水的茶葉貿易歷史、港口文化、紅毛城與英國領事官邸等歷史場景，提供了豐富的設計靈感。</p><p id="41364cd3-de9f-803c-9cdd-dbf19f7b8e3a" class="" dir="auto">後續可以從「文化如何透過日常器物被重新呈現」的角度，繼續發展具備地方特色與實際使用價值的產品設計。</p><p id="41364cd3-de9f-806b-96ef-ded0671186af" class="" dir="auto"><strong>六、關鍵字整理</strong></p><p id="41364cd3-de9f-80d7-8531-cc46268ef9b8" class="" dir="auto">台北設計獎 Cheers Macau 視覺傳達設計 文化融合 東西方美學 地方創生 文化轉譯 淡水 茶葉貿易 青瓷 陶瓷工藝 日常器物 產品設計</p><p id="41364cd3-de9f-80be-9c43-cc4f30c9cb07" class="" dir="auto"><strong>核心概念：讓文化不只是被觀看，而是透過日常物件被使用、體驗與記憶。</strong></p><h2 id="41364cd3-de9f-80f9-9961-f37371e4bd6e" class="" dir="auto">心得</h2><p id="41364cd3-de9f-8053-957c-ea33dbff1ea8" class="" dir="auto">這次透過分析台北設計獎作品《Cheers, Macau!》，我發現設計不只是追求外觀上的美感，更能成為傳遞地方文化與歷史的媒介。作品將東方的青花瓷、水墨與書法融入西方啤酒罐，讓我開始思考，是否也能將這樣的設計概念運用在台灣。我們進一步探討淡水、台南、基隆與高雄等具有文化交流背景的地區，並從中發現淡水的港口歷史、茶葉貿易及中西建築特色具有很大的設計潛力。這次討論讓我體會到，文化融合不只是元素的拼貼，而是理解文化背後的故事，再透過造型、材質與視覺語言重新詮釋，讓傳統文化以更貼近現代生活的方式延續。</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

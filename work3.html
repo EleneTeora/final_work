@@ -1,0 +1,816 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>配色 × 字體研究</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="3e964cd3-de9f-80c7-8982-c3a73290487f" class="page sans"><header><h1 class="page-title" dir="auto"><strong>配色 × 字體研究</strong></h1><p class="page-description" dir="auto"></p></header><div class="page-body"><p id="3e964cd3-de9f-8008-b516-d96ad5847d5a" class="" dir="auto"><strong>一、研究主題</strong></p><p id="3e964cd3-de9f-8088-9853-c5d58bcea051" class="" dir="auto"><strong>配色</strong></p><p id="3e964cd3-de9f-80f3-a184-f2b858fd85e4" class="" dir="auto"><strong>薄荷曼波（Mint Mambo）</strong></p><ul id="3e964cd3-de9f-80ef-b6d9-d07cd440bc27" class="bulleted-list" dir="auto"><li style="list-style-type:disc">配色方向：低飽和自然色系</li></ul><ul id="3e964cd3-de9f-8075-ad74-fca9c352485d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">色彩關係：以類似色／鄰近色的和諧搭配為主要分析方向</li></ul><ul id="3e964cd3-de9f-80d2-a4d8-f25d993ea948" class="bulleted-list" dir="auto"><li style="list-style-type:disc">核心色彩：薄荷綠</li></ul><ul id="3e964cd3-de9f-8074-8f78-fd530947a72d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">延伸色彩：青綠、淡藍、冰藍、奶油白、淡黃、淡粉等</li></ul><p id="3e964cd3-de9f-80f2-91f8-d7c25f84fc07" class="" dir="auto"><strong>字體</strong></p><p id="3e964cd3-de9f-8079-8b3f-ea3f25ce03ee" class="" dir="auto"><strong>無襯線體（Sans Serif）</strong></p><ul id="3e964cd3-de9f-80d1-b07b-fe7b5ab54f3c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">字體類型：無襯線體</li></ul><ul id="3e964cd3-de9f-803d-b927-f3208ffcbc5d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">主要特色：簡潔、清晰、幾何、現代</li></ul><ul id="3e964cd3-de9f-80fb-b96a-f629e6007d79" class="bulleted-list" dir="auto"><li style="list-style-type:disc">視覺聯想：現代、數位、科技、Y2K</li></ul><h1 id="3e964cd3-de9f-804e-b5e4-d2803c708294" class="" dir="auto"><strong>二、配色研究｜薄荷曼波</strong></h1><p id="3e964cd3-de9f-800f-85c1-c16e7920fbbe" class="" dir="auto"><strong>1. 什麼是薄荷曼波？</strong></p><p id="3e964cd3-de9f-8034-b6c9-fcca54d69f64" class="" dir="auto">「薄荷曼波」是一種近年流行的視覺與生活美學風格，並不是傳統色彩學中正式的配色名稱。</p><p id="3e964cd3-de9f-80eb-9713-f1827e4f1460" class="" dir="auto">它以<strong>低飽和的薄荷綠</strong>作為核心，再搭配藍綠、淡藍、奶油白、淡黃等自然色彩，形成清新、清涼、柔和、自由的視覺氛圍。</p><p id="3e964cd3-de9f-8088-be3d-ced3ab4d0829" class="" dir="auto">薄荷曼波也經常結合復古、Y2K、夏日與自然元素，例如水波、透明泡泡、CD、復古電子產品、棕櫚樹等。</p><p id="3e964cd3-de9f-8090-b4b6-f7e5ab1ae0e7" class="" dir="auto">薄荷曼波可以理解為「清新自然的色彩」與「輕盈自由的生活感」結合而成的視覺風格。</p><p id="3e964cd3-de9f-803b-8ea3-cd1968c914d9" class="" dir="auto"><strong>2. 「薄荷曼波」名稱由來</strong></p><p id="3e964cd3-de9f-802e-9e26-d6e503cd84bd" class="" dir="auto"><strong>薄荷 Mint</strong></p><p id="3e964cd3-de9f-80ce-b7c3-de9bd83b9277" class="" dir="auto">「薄荷」主要指向薄荷綠這個核心色彩。</p><p id="3e964cd3-de9f-8046-acd1-ddded041a9da" class="" dir="auto">薄荷綠通常介於綠色與藍綠色之間，具有明亮、清爽、低飽和的特徵，因此容易讓人聯想到：</p><ul id="3e964cd3-de9f-80ca-a859-c2fa2b6fdd58" class="bulleted-list" dir="auto"><li style="list-style-type:disc">自然</li></ul><ul id="3e964cd3-de9f-80d0-9214-e66ada173c5c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">清涼</li></ul><ul id="3e964cd3-de9f-803f-9387-ebf51308ddd7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">水</li></ul><ul id="3e964cd3-de9f-807a-b6e3-cd44aedb15dc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">夏天</li></ul><ul id="3e964cd3-de9f-80c1-aeaf-db3af74344e1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">生機</li></ul><ul id="3e964cd3-de9f-8089-a091-fa7cdd073dc2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">放鬆</li></ul><p id="3e964cd3-de9f-80ad-9353-f9a83fe3e543" class="" dir="auto"><strong>曼波 Mambo</strong></p><p id="3e964cd3-de9f-80f0-8a92-e540e53ea506" class="" dir="auto">「曼波」來自南美洲的曼波舞（Mambo）。</p><p id="3e964cd3-de9f-807a-b853-f5d9153d453f" class="" dir="auto">曼波舞給人的印象包含：</p><ul id="3e964cd3-de9f-807a-b9fb-f6426f63c464" class="bulleted-list" dir="auto"><li style="list-style-type:disc">輕快</li></ul><ul id="3e964cd3-de9f-80eb-a6fb-ea8336aebb3b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">活潑</li></ul><ul id="3e964cd3-de9f-80f0-afdb-dea4ebcec801" class="bulleted-list" dir="auto"><li style="list-style-type:disc">自由</li></ul><ul id="3e964cd3-de9f-8022-be70-ed780986afd2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">隨性</li></ul><ul id="3e964cd3-de9f-8021-9ac8-e4a4c48e4274" class="bulleted-list" dir="auto"><li style="list-style-type:disc">充滿節奏感</li></ul><p id="3e964cd3-de9f-8023-a0e5-f4109667a9ff" class="" dir="auto">因此「薄荷曼波」可以從概念上理解為：</p><p id="3e964cd3-de9f-8075-8e98-fda538d88c56" class="" dir="auto"><strong>薄荷＝清新、自然、清涼</strong></p><p id="3e964cd3-de9f-80cf-b40f-ccf902bee2c0" class="" dir="auto"><strong>曼波＝自由、活力、輕快</strong></p><p id="3e964cd3-de9f-80ef-ae53-d61befca7b48" class="" dir="auto">兩者結合形成「清新又自由」的生活美學。</p><h1 id="3e964cd3-de9f-80c1-9f7b-c75519a494be" class="" dir="auto"><strong>三、薄荷曼波的配色組成</strong></h1><p id="3e964cd3-de9f-804e-8f8d-ee8d0d62cecf" class="" dir="auto">薄荷曼波並沒有固定的一組標準色票，可以將它理解為：</p><p id="3e964cd3-de9f-80e6-9f35-d2bd9085e8db" class="" dir="auto"><strong>主色＋輔助色＋平衡色＋點綴色</strong></p><table id="3e964cd3-de9f-8005-886f-c86b982c850e" class="simple-table" dir="ltr"><tbody><tr id="3e964cd3-de9f-803d-8326-e331cd3feea5" dir="ltr"><td id="YZmz" class="">色彩角色</td><td id="ck;W" class="">常見顏色</td><td id="&gt;fR]" class="">主要功能</td></tr><tr id="3e964cd3-de9f-8042-a190-dcd9365454cf" dir="ltr"><td id="YZmz" class="">主色</td><td id="ck;W" class="">薄荷綠、嫩綠、淺綠</td><td id="&gt;fR]" class="">建立薄荷曼波的核心識別</td></tr><tr id="3e964cd3-de9f-80c0-a8d6-cf650127a237" dir="ltr"><td id="YZmz" class="">輔助色</td><td id="ck;W" class="">淡藍、冰藍、藍綠</td><td id="&gt;fR]" class="">增加清涼、水感與空氣感</td></tr><tr id="3e964cd3-de9f-80f1-80f4-df4c04b32e9f" dir="ltr"><td id="YZmz" class="">平衡色</td><td id="ck;W" class="">奶油白、米白、淡灰</td><td id="&gt;fR]" class="">留白、柔和、降低視覺刺激</td></tr><tr id="3e964cd3-de9f-8096-82b7-e3fd386225a9" dir="ltr"><td id="YZmz" class="">點綴色</td><td id="ck;W" class="">淡黃、檸檬黃</td><td id="&gt;fR]" class="">增加陽光活力與夏日感</td></tr><tr id="3e964cd3-de9f-805c-ad6c-e71c4dbc5bca" dir="ltr"><td id="YZmz" class="">延伸色</td><td id="ck;W" class="">淡粉、淡紫</td><td id="&gt;fR]" class="">增加柔和與浪漫感</td></tr></tbody></table><p id="3e964cd3-de9f-809f-8c44-c00425cdd191" class="" dir="auto"><strong>4. 各色彩所負責的角色</strong></p><p id="3e964cd3-de9f-80cd-a4c2-d52853914ded" class="" dir="auto"><strong>🌿 薄荷綠｜主色</strong></p><p id="3e964cd3-de9f-8087-9195-fe4b292ea568" class="" dir="auto">薄荷綠是薄荷曼波最重要的視覺識別。</p><p id="3e964cd3-de9f-80b0-92c8-fe6f3295fdf2" class="" dir="auto">主要傳達：</p><ul id="3e964cd3-de9f-806a-8298-c8d813ff5e8c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">清新</li></ul><ul id="3e964cd3-de9f-8094-850b-e1d597df68c1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">自然</li></ul><ul id="3e964cd3-de9f-8035-a02c-ed4347703e19" class="bulleted-list" dir="auto"><li style="list-style-type:disc">清涼</li></ul><ul id="3e964cd3-de9f-8037-89a0-d53703c80ff4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">生機</li></ul><ul id="3e964cd3-de9f-80c8-9450-ec18dbde6e75" class="bulleted-list" dir="auto"><li style="list-style-type:disc">放鬆</li></ul><p id="3e964cd3-de9f-80eb-bce2-e673e3f7ab1a" class="" dir="auto"><strong>功能：建立整體風格與視覺辨識度。</strong></p><p id="3e964cd3-de9f-8056-821a-dafab0dfd840" class="" dir="auto"><strong>🩵 淡藍／冰藍｜輔助色</strong></p><p id="3e964cd3-de9f-809e-ae5c-c96c2f9e35f8" class="" dir="auto">與薄荷綠的色相接近，可以讓整體色彩更加和諧。</p><p id="3e964cd3-de9f-80c2-8ff3-c39d5a512646" class="" dir="auto">主要傳達：</p><ul id="3e964cd3-de9f-80fc-906e-d713166600ac" class="bulleted-list" dir="auto"><li style="list-style-type:disc">水感</li></ul><ul id="3e964cd3-de9f-80ec-bcae-e0cce1dbefe2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">空氣感</li></ul><ul id="3e964cd3-de9f-8099-bfab-fa9561c03ef2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">清涼</li></ul><ul id="3e964cd3-de9f-80c5-89ce-db96d575439f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">透明</li></ul><ul id="3e964cd3-de9f-8007-a1bb-efabe514b1fe" class="bulleted-list" dir="auto"><li style="list-style-type:disc">海洋</li></ul><p id="3e964cd3-de9f-804b-af1a-ffce047da894" class="" dir="auto"><strong>功能：強化清爽與夏日感。</strong></p><p id="3e964cd3-de9f-80b9-86f1-d33377036413" class="" dir="auto"><strong>🤍 奶油白／米白｜平衡色</strong></p><p id="3e964cd3-de9f-80f9-b04c-ee30afc06461" class="" dir="auto">作為大面積背景或留白使用。</p><p id="3e964cd3-de9f-801b-b1ac-cb957fb6fae4" class="" dir="auto">主要傳達：</p><ul id="3e964cd3-de9f-807e-8aad-c0f32984542d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">柔和</li></ul><ul id="3e964cd3-de9f-8079-a23b-d4c8f8920c75" class="bulleted-list" dir="auto"><li style="list-style-type:disc">乾淨</li></ul><ul id="3e964cd3-de9f-80cb-a658-db1f4f004736" class="bulleted-list" dir="auto"><li style="list-style-type:disc">簡約</li></ul><ul id="3e964cd3-de9f-808b-8a37-c1245096254d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">空氣感</li></ul><p id="3e964cd3-de9f-80bb-ba63-d6c19c76dc5a" class="" dir="auto"><strong>功能：平衡冷色系，避免畫面過於刺激。</strong></p><p id="3e964cd3-de9f-8087-bb61-e56ef5098c42" class="" dir="auto"><strong>💛 淡黃／檸檬黃｜點綴色</strong></p><p id="3e964cd3-de9f-801d-9963-c0b03fd4b36e" class="" dir="auto">以少量方式加入，可以讓整體不會過於冰冷。</p><p id="3e964cd3-de9f-804e-8905-e23b7d2b672b" class="" dir="auto">主要傳達：</p><ul id="3e964cd3-de9f-80ae-9b84-ec52e38edc44" class="bulleted-list" dir="auto"><li style="list-style-type:disc">陽光</li></ul><ul id="3e964cd3-de9f-8003-83f2-da7d572a5afb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">活力</li></ul><ul id="3e964cd3-de9f-8075-b312-d3b5addac123" class="bulleted-list" dir="auto"><li style="list-style-type:disc">溫暖</li></ul><ul id="3e964cd3-de9f-8065-a802-d9d4fecc9992" class="bulleted-list" dir="auto"><li style="list-style-type:disc">夏日</li></ul><p id="3e964cd3-de9f-80b1-9085-d9c893386640" class="" dir="auto"><strong>功能：增加視覺亮點與色彩活力。</strong></p><p id="3e964cd3-de9f-803a-82cf-fdb237d492a4" class="" dir="auto"><strong>🌸 淡粉／淡紫｜延伸色</strong></p><p id="3e964cd3-de9f-80f4-9404-c131589b30df" class="" dir="auto">不是必要色，而是可以依照設計需求加入。</p><p id="3e964cd3-de9f-8026-9bfd-fbafa2952173" class="" dir="auto">主要傳達：</p><ul id="3e964cd3-de9f-807a-afcb-f0cfa2a1af84" class="bulleted-list" dir="auto"><li style="list-style-type:disc">柔和</li></ul><ul id="3e964cd3-de9f-809c-a13f-f250faef0339" class="bulleted-list" dir="auto"><li style="list-style-type:disc">浪漫</li></ul><ul id="3e964cd3-de9f-8015-b847-f65733774256" class="bulleted-list" dir="auto"><li style="list-style-type:disc">甜美</li></ul><ul id="3e964cd3-de9f-8075-873d-f877c010b182" class="bulleted-list" dir="auto"><li style="list-style-type:disc">輕盈</li></ul><p id="3e964cd3-de9f-80a7-86aa-e1e045e653f2" class="" dir="auto"><strong>功能：增加情緒與風格變化。</strong></p><h1 id="3e964cd3-de9f-8052-82d0-d6ee2c6ab943" class="" dir="auto"><strong>四、薄荷曼波的配色原理</strong></h1><p id="3e964cd3-de9f-807e-ae88-f5f42c908b09" class="" dir="auto"><strong>1. 低飽和色彩</strong></p><p id="3e964cd3-de9f-80dd-bc3a-f7eb854d0f6b" class="" dir="auto">薄荷曼波通常不是使用非常鮮豔、強烈的顏色，而是降低色彩純度，使顏色更加柔和。</p><p id="3e964cd3-de9f-8037-88e9-d8deaab52940" class="" dir="auto"><strong>高飽和綠色</strong><br/>→ 強烈、刺激、活潑</p><p id="3e964cd3-de9f-80df-8939-de45c9197fc8" class="" dir="auto"><strong>低飽和薄荷綠</strong><br/>→ 清新、柔和、舒服、鬆弛</p><p id="3e964cd3-de9f-804c-84f6-e971d540bc07" class="" dir="auto"><strong>2. 冷色系為主要基礎</strong></p><p id="3e964cd3-de9f-8022-8b4d-efb2077675d5" class="" dir="auto">薄荷綠、藍綠、淡藍、冰藍等色彩形成主要視覺基礎。</p><p id="3e964cd3-de9f-8068-9c06-f933bb661340" class="" dir="auto">因此整體容易產生：</p><p id="3e964cd3-de9f-8092-b0ba-d1b9dd9fd420" class="" dir="auto">清涼 × 水感 × 自然 × 空氣感</p><p id="3e964cd3-de9f-8052-81dc-f476432aca98" class="" dir="auto"><strong>3. 類似色／鄰近色的和諧</strong></p><p id="3e964cd3-de9f-80a2-901c-dd6d3b41d8bc" class="" dir="auto">薄荷綠、藍綠、淡藍等色彩在色相環上的位置相近，因此可以形成柔和、協調的色彩關係。</p><p id="3e964cd3-de9f-8011-b645-c6832e41f8ee" class="" dir="auto">這也是我們將薄荷曼波與<strong>類似色配色</strong>連結的重要原因。</p><p id="3e964cd3-de9f-8038-aa12-f762778478ac" class="" dir="auto"><strong>4. 中性色平衡</strong></p><p id="3e964cd3-de9f-8077-9fcb-cb4689be5dc7" class="" dir="auto">利用奶油白、米白、淡灰等中性色作為背景或留白，可以降低色彩密度，使畫面更乾淨。</p><p id="3e964cd3-de9f-8067-879c-e0ef0776eb50" class="" dir="auto"><strong>5. 少量暖色點綴</strong></p><p id="3e964cd3-de9f-8081-b103-d536e9be2e16" class="" dir="auto">加入淡黃等暖色，可以打破冷色系的單一感，使畫面增加：</p><p id="3e964cd3-de9f-80e4-9503-f519e6da1a96" class="" dir="auto">陽光 × 活力 × 夏日感</p><p id="3e964cd3-de9f-802d-832e-f58054a931a9" class="" dir="auto">因此可以將薄荷曼波的配色邏輯概括為：</p><p id="3e964cd3-de9f-806a-afc9-ffa9f6b6c720" class="" dir="auto"><strong>冷色系為主 → 中性色平衡 → 少量暖色點綴</strong></p><h1 id="3e964cd3-de9f-8020-940b-ec3818b82ad9" class="" dir="auto"><strong>五、薄荷曼波與 Y2K 的關係</strong></h1><p id="3e964cd3-de9f-80b2-ab9f-ef02648ca459" class="" dir="auto">薄荷曼波<strong>不等於 Y2K</strong>，也不是一定具有科技感。</p><p id="3e964cd3-de9f-8087-ae19-c0f49c645bb2" class="" dir="auto">但是在視覺應用上，薄荷曼波經常借鑑 Y2K 的「復古未來主義」元素。</p><p id="3e964cd3-de9f-80c8-b1c4-cc623cace04d" class="" dir="auto"><strong>常見元素</strong></p><ul id="3e964cd3-de9f-800a-a032-cbe11e7eedab" class="bulleted-list" dir="auto"><li style="list-style-type:disc"> CD</li></ul><ul id="3e964cd3-de9f-8024-9e0b-daaf026f879c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">復古電腦</li></ul><ul id="3e964cd3-de9f-80f1-8b9a-ee35341fc891" class="bulleted-list" dir="auto"><li style="list-style-type:disc">透明泡泡</li></ul><ul id="3e964cd3-de9f-80ae-a811-f024dfe620e8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">玻璃材質</li></ul><ul id="3e964cd3-de9f-8082-aaa4-f33cdd99ed0e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">金屬反光</li></ul><ul id="3e964cd3-de9f-80f2-a9f9-ecf302faf66f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">CRT／DV 顆粒</li></ul><ul id="3e964cd3-de9f-8070-a002-dbfa107bc6f2" class="bulleted-list" dir="auto"><li style="list-style-type:disc"> 水波紋</li></ul><p id="3e964cd3-de9f-80f1-bc20-e2333414bcb2" class="" dir="auto">薄荷綠、冰藍、銀白等冷色與上述元素結合後，可以產生：</p><p id="3e964cd3-de9f-8089-a8e4-c9f67d160aed" class="" dir="auto"><strong>自然清新 × 復古科技 × 未來感</strong></p><p id="3e964cd3-de9f-80d1-b7e5-ffd9bd7a45ed" class="" dir="auto">因此可以將薄荷曼波的 Y2K 視覺理解為：</p><p id="3e964cd3-de9f-8079-88a9-f3890fbba31c" class="" dir="auto"><strong>「清涼的復古未來感」</strong></p><h1 id="3e964cd3-de9f-800d-8d37-e058719f0276" class="" dir="auto"><strong>六、生活中的薄荷曼波案例</strong></h1><p id="3e964cd3-de9f-8021-9c9d-fa6843e69b01" class="" dir="auto">薄荷曼波的視覺可以出現在：</p><p id="3e964cd3-de9f-8081-92cf-cd8d6f9587a1" class="" dir="auto"><strong> 飲品／食品</strong></p><ul id="3e964cd3-de9f-80fd-b4c5-eae817eeaa4a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">夏日飲料</li></ul><ul id="3e964cd3-de9f-8014-bd2e-f34eaea885de" class="bulleted-list" dir="auto"><li style="list-style-type:disc">氣泡飲</li></ul><ul id="3e964cd3-de9f-8009-a35a-e4d53d885b76" class="bulleted-list" dir="auto"><li style="list-style-type:disc">冰淇淋</li></ul><ul id="3e964cd3-de9f-80cc-9680-fb7b11c9273a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">糖果</li></ul><ul id="3e964cd3-de9f-8083-a057-f8990ea162bf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">食品包裝</li></ul><p id="3e964cd3-de9f-80ae-a014-c7569c4e17a2" class="" dir="auto"><strong>服裝</strong></p><ul id="3e964cd3-de9f-8040-930d-ec05a3c4df7e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">薄荷綠洋裝</li></ul><ul id="3e964cd3-de9f-80b5-be74-c004bc82274d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">薄荷綠上衣</li></ul><ul id="3e964cd3-de9f-8000-9525-ff0cdd51d5f4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">薄荷綠西裝</li></ul><ul id="3e964cd3-de9f-80db-be7d-ce194c1a5fa6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">綠色＋白色</li></ul><ul id="3e964cd3-de9f-80f0-9dfb-e7f3b67f07bc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">綠色＋牛仔</li></ul><p id="3e964cd3-de9f-80d7-aed5-d0eac7cbc8b4" class="" dir="auto"><strong>室內設計</strong></p><ul id="3e964cd3-de9f-8074-adff-c80a8492fbce" class="bulleted-list" dir="auto"><li style="list-style-type:disc">咖啡廳</li></ul><ul id="3e964cd3-de9f-8087-9304-e991317abd0e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">臥室</li></ul><ul id="3e964cd3-de9f-8044-8909-c0ebbd1f0436" class="bulleted-list" dir="auto"><li style="list-style-type:disc">浴室</li></ul><ul id="3e964cd3-de9f-80b8-b9c2-c1a01257c8dd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">家居用品</li></ul><p id="3e964cd3-de9f-8035-b7fd-e015c40ddba1" class="" dir="auto">常與白色、米色、淺木色搭配，營造清爽自然的空間。</p><p id="3e964cd3-de9f-809c-8364-de0ba6c89f11" class="" dir="auto"><strong>平面／社群設計</strong></p><ul id="3e964cd3-de9f-80cd-8fd4-db891b752edf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">夏日活動</li></ul><ul id="3e964cd3-de9f-80f3-b031-c95c8139e492" class="bulleted-list" dir="auto"><li style="list-style-type:disc">飲料品牌</li></ul><ul id="3e964cd3-de9f-805e-b91b-fc486df9886e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">美妝保養</li></ul><ul id="3e964cd3-de9f-80c3-8e5d-fe52d4e28f4a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">旅遊</li></ul><ul id="3e964cd3-de9f-8047-bf6b-c355c1371a45" class="bulleted-list" dir="auto"><li style="list-style-type:disc">海洋主題</li></ul><ul id="3e964cd3-de9f-8034-9785-c9f943c9b587" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Lifestyle 品牌</li></ul><ul id="3e964cd3-de9f-80fa-9939-c15b5c78199f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Y2K 視覺</li></ul><h1 id="3e964cd3-de9f-808c-85e9-daa53afae39f" class="" dir="auto"><strong>七、薄荷曼波的品牌案例</strong></h1><p id="3e964cd3-de9f-80fc-9c86-f2837852463c" class="" dir="auto">部分時尚品牌在 2024 春夏系列中曾使用薄荷綠或類似的低飽和自然色系，例如：</p><ul id="3e964cd3-de9f-80e9-aa9f-e6e70d6c6c84" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Gucci</li></ul><ul id="3e964cd3-de9f-8087-b540-f0ace3ea5311" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Versace</li></ul><ul id="3e964cd3-de9f-80e0-b4f0-d44a22d48886" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Bottega Veneta</li></ul><ul id="3e964cd3-de9f-80f0-bf0e-f94b7bfbe9bc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Stella McCartney</li></ul><p id="3e964cd3-de9f-80ea-b976-c5fd25ea6ce0" class="" dir="auto">這些案例可以作為「品牌如何運用薄荷綠與低飽和色彩」的實際驗證。</p><figure id="3e964cd3-de9f-8064-8bc6-f591e59dd9a7" class="image" data-notion-image="%E9%85%8D%E8%89%B2%20%C3%97%20%E5%AD%97%E9%AB%94%E7%A0%94%E7%A9%B6/98E7834B-DCFD-4692-8F88-101F3A76F81C.png" dir="ltr"><a href="%E9%85%8D%E8%89%B2%20%C3%97%20%E5%AD%97%E9%AB%94%E7%A0%94%E7%A9%B6/98E7834B-DCFD-4692-8F88-101F3A76F81C.png"><img style="width:400px" src="%E9%85%8D%E8%89%B2%20%C3%97%20%E5%AD%97%E9%AB%94%E7%A0%94%E7%A9%B6/98E7834B-DCFD-4692-8F88-101F3A76F81C.png"/></a></figure><h1 id="3e964cd3-de9f-8019-919b-f4704236d4c9" class="" dir="auto"><strong>八、字體研究｜無襯線體 Sans Serif</strong></h1><p id="3e964cd3-de9f-80b9-852c-ebc6c6a6c0f5" class="" dir="auto"><strong>1. 什麼是 Sans Serif？</strong></p><p id="3e964cd3-de9f-8038-bc51-db9a5d0127e2" class="" dir="auto">Sans Serif 是一種字體分類。</p><p id="3e964cd3-de9f-8032-ada7-d8bb971f62a4" class="" dir="auto">它最大的特色是：</p><p id="3e964cd3-de9f-80b4-aea1-e3618b94962d" class="" dir="auto"><strong>字體筆畫末端沒有額外的襯線裝飾。</strong></p><h1 id="3e964cd3-de9f-80ae-8537-ca8ccf025db3" class="" dir="auto"><strong>九、Sans Serif 名稱由來</strong></h1><p id="3e964cd3-de9f-80ce-84ad-f5f43f75d4ae" class="" dir="auto">Sans Serif 可以拆成兩個部分：</p><p id="3e964cd3-de9f-80d6-b88c-f8115a932dba" class="" dir="auto"><strong>Sans</strong></p><p id="3e964cd3-de9f-80f0-8ba8-e56d47190974" class="" dir="auto">「Sans」是法文，意思是：</p><p id="3e964cd3-de9f-805e-888b-c7fbaa9df18d" class="" dir="auto"><strong>沒有（without）</strong></p><p id="3e964cd3-de9f-80b9-bcdf-c20b7b43161c" class="" dir="auto"><strong>Serif</strong></p><p id="3e964cd3-de9f-8059-ba96-f3a84df281e0" class="" dir="auto">「Serif」指的是：</p><p id="3e964cd3-de9f-80e9-a92a-c4f4b3b0bf93" class="" dir="auto"><strong>襯線</strong></p><p id="3e964cd3-de9f-80cf-b0cf-f566c70d349a" class="" dir="auto">也就是字體筆畫末端的小型裝飾線。</p><p id="3e964cd3-de9f-802c-8c46-e2cc03459f72" class="" dir="auto">因此：</p><p id="3e964cd3-de9f-80eb-9b12-ff7dbb59d0dc" class="" dir="auto"><strong>Sans ＋ Serif</strong><br/>＝ 沒有襯線<br/>＝ <strong>無襯線體</strong></p><p id="3e964cd3-de9f-8017-84c2-f315901a5779" class="" dir="auto">這個名稱直接描述了這類字體最明顯的視覺特徵。</p><h1 id="3e964cd3-de9f-8058-bd06-f6f8bb795976" class="" dir="auto"><strong>十、無襯線體的字體特色</strong></h1><p id="3e964cd3-de9f-805b-9b3a-ef50ca8a0963" class="" dir="auto"><strong>① 筆畫乾淨</strong></p><p id="3e964cd3-de9f-80b6-b59c-d426e0ad0b65" class="" dir="auto">沒有額外的襯線與裝飾，因此輪廓簡潔、俐落。</p><p id="3e964cd3-de9f-8042-8205-c135255fd5c2" class="" dir="auto"><strong>② 幾何感</strong></p><p id="3e964cd3-de9f-80e5-88b1-dbe82816c45a" class="" dir="auto">許多無襯線體使用圓形、直線與幾何比例構成字形。</p><p id="3e964cd3-de9f-808b-9831-cf9c022a71ef" class="" dir="auto">容易產生：</p><p id="3e964cd3-de9f-80c5-9c48-c5f10c7173dc" class="" dir="auto">規律 × 精準 × 理性</p><p id="3e964cd3-de9f-8003-8b56-f080416a896b" class="" dir="auto"><strong>③ 字重變化豐富</strong></p><p id="3e964cd3-de9f-803f-a238-f591f5ab8245" class="" dir="auto">常見：</p><p id="3e964cd3-de9f-80fc-8c19-c8b8e662f7ec" class="" dir="auto"><strong>Thin → Light → Regular → Medium → Bold → Black</strong></p><p id="3e964cd3-de9f-80d6-bd22-f7abf480f743" class="" dir="auto">因此可以建立清楚的資訊層級。</p><p id="3e964cd3-de9f-8077-bb0d-fbec6c6f0921" class="" dir="auto"><strong>④ 辨識度高</strong></p><p id="3e964cd3-de9f-80db-9ffc-f2a90c219f73" class="" dir="auto">字形簡潔直接，適合快速閱讀。</p><p id="3e964cd3-de9f-801a-9c25-e4df268c44bc" class="" dir="auto"><strong>⑤ 應用範圍廣</strong></p><p id="3e964cd3-de9f-80ba-a9f2-d97d996a4c6a" class="" dir="auto">可以應用在：</p><ul id="3e964cd3-de9f-8036-a689-cff2f27493fc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">品牌 Logo</li></ul><ul id="3e964cd3-de9f-8094-a8ca-ef9e0e8203dc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">網站</li></ul><ul id="3e964cd3-de9f-805e-8bb2-dc5c6a8f30fa" class="bulleted-list" dir="auto"><li style="list-style-type:disc">App</li></ul><ul id="3e964cd3-de9f-80d5-b3cf-f5704d79202e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">包裝</li></ul><ul id="3e964cd3-de9f-80df-95c2-d087a0dd3630" class="bulleted-list" dir="auto"><li style="list-style-type:disc">海報</li></ul><ul id="3e964cd3-de9f-801a-9dfc-ce4df3977c05" class="bulleted-list" dir="auto"><li style="list-style-type:disc">廣告</li></ul><ul id="3e964cd3-de9f-80e2-bcbf-c35423a1bffa" class="bulleted-list" dir="auto"><li style="list-style-type:disc">社群媒體</li></ul><ul id="3e964cd3-de9f-80a1-8b48-dd00112612db" class="bulleted-list" dir="auto"><li style="list-style-type:disc">交通標示</li></ul><ul id="3e964cd3-de9f-806f-ac39-dcdb08d6e587" class="bulleted-list" dir="auto"><li style="list-style-type:disc">科技產品</li></ul><h1 id="3e964cd3-de9f-800c-a279-db0a336443ff" class="" dir="auto"><strong>十一、為什麼無襯線體具有現代科技感？</strong></h1><p id="3e964cd3-de9f-8009-baee-db99c391d8f6" class="" dir="auto">需要注意：</p><p id="3e964cd3-de9f-8049-836f-d07b06adf4c8" class="" dir="auto"><strong>無襯線體本身不等於科技字體。</strong></p><p id="3e964cd3-de9f-800d-9256-c7a260e0a61e" class="" dir="auto">科技感是由字體造型、使用環境、色彩與整體設計共同形成的。</p><p id="3e964cd3-de9f-8067-90b3-c7d373966fe4" class="" dir="auto"><strong>① 簡化造型 → 現代感</strong></p><p id="3e964cd3-de9f-8067-a195-cc56b611fe57" class="" dir="auto">去除襯線與裝飾後，字體更加簡潔。</p><p id="3e964cd3-de9f-80b0-85a9-c2d73bb605d1" class="" dir="auto">因此容易聯想到：</p><p id="3e964cd3-de9f-8087-9513-ea5d6c9aa195" class="" dir="auto">現代 × 極簡 × 效率 × 理性</p><p id="3e964cd3-de9f-8001-8cc0-d9510845dc9c" class="" dir="auto"><strong>② 幾何結構 → 科技感</strong></p><p id="3e964cd3-de9f-8068-becc-d34894e2b1e1" class="" dir="auto">許多無襯線體具有規律的幾何結構，例如圓形、直線與精確比例。</p><p id="3e964cd3-de9f-809b-982c-c7b9021c2642" class="" dir="auto">因此容易聯想到：</p><p id="3e964cd3-de9f-8058-ad85-f568f40e524e" class="" dir="auto">電腦 × 工程 × 數位 × 科技</p><p id="3e964cd3-de9f-8074-90bf-ebb7be8955ab" class="" dir="auto"><strong>③ 大量出現在數位介面</strong></p><p id="3e964cd3-de9f-800a-b594-e333a190a783" class="" dir="auto">無襯線體廣泛應用於：</p><ul id="3e964cd3-de9f-807d-80c2-fc531ebf8f47" class="bulleted-list" dir="auto"><li style="list-style-type:disc">手機</li></ul><ul id="3e964cd3-de9f-80b5-8ac2-f575717a1f93" class="bulleted-list" dir="auto"><li style="list-style-type:disc">電腦</li></ul><ul id="3e964cd3-de9f-80b0-8a1b-e98176c77f68" class="bulleted-list" dir="auto"><li style="list-style-type:disc">App</li></ul><ul id="3e964cd3-de9f-8013-ade7-ca1cc3302ae0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">網站</li></ul><ul id="3e964cd3-de9f-8087-a715-c43204f33607" class="bulleted-list" dir="auto"><li style="list-style-type:disc">軟體介面</li></ul><ul id="3e964cd3-de9f-80e8-a0b8-e84aa4111502" class="bulleted-list" dir="auto"><li style="list-style-type:disc">數位產品</li></ul><p id="3e964cd3-de9f-805f-9659-c35636730cec" class="" dir="auto">因此長期形成：</p><p id="3e964cd3-de9f-80b5-a295-dbf15c0ca393" class="" dir="auto"><strong>無襯線體 → 螢幕 → 數位 → 科技</strong></p><p id="3e964cd3-de9f-80ea-9bfd-f3b402bb0cc3" class="" dir="auto">的視覺聯想。</p><p id="3e964cd3-de9f-8083-b490-e5ccf293e460" class="" dir="auto"><strong>④ 與未來感的連結</strong></p><p id="3e964cd3-de9f-806a-abc6-ed993b2ab69c" class="" dir="auto">當無襯線體搭配：</p><ul id="3e964cd3-de9f-8077-9cb9-f4d4dcecd808" class="bulleted-list" dir="auto"><li style="list-style-type:disc">冰藍</li></ul><ul id="3e964cd3-de9f-8069-a88a-d373fabbc1ca" class="bulleted-list" dir="auto"><li style="list-style-type:disc">薄荷綠</li></ul><ul id="3e964cd3-de9f-8018-902c-c7fcbdef6f68" class="bulleted-list" dir="auto"><li style="list-style-type:disc">銀白</li></ul><ul id="3e964cd3-de9f-809e-829c-c7416ac15f2d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">透明材質</li></ul><ul id="3e964cd3-de9f-806b-8de4-d6a91f4f1076" class="bulleted-list" dir="auto"><li style="list-style-type:disc">金屬</li></ul><ul id="3e964cd3-de9f-80df-9102-fd518b117380" class="bulleted-list" dir="auto"><li style="list-style-type:disc">幾何圖形</li></ul><p id="3e964cd3-de9f-801f-b70b-d09497243fc3" class="" dir="auto">就容易形成：</p><p id="3e964cd3-de9f-80d6-bbd9-c302ed8c8231" class="" dir="auto"><strong>現代 × 數位 × 未來</strong></p><h1 id="3e964cd3-de9f-80a6-9e1d-ffb0db7ecb49" class="" dir="auto"><strong>十二、常見的無襯線字體</strong></h1><ul id="3e964cd3-de9f-8038-95c7-c2f9aff85c89" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Helvetica</li></ul><ul id="3e964cd3-de9f-804e-946a-c374814efb92" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Arial</li></ul><ul id="3e964cd3-de9f-80fc-92b0-f1acd8c35493" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Roboto</li></ul><ul id="3e964cd3-de9f-80bf-9726-e52ea4ee8c52" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Futura</li></ul><ul id="3e964cd3-de9f-80b3-9cf6-c18b8fa18cfc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Montserrat</li></ul><ul id="3e964cd3-de9f-80fd-ace1-d4a8c4deb254" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Noto Sans</li></ul><ul id="3e964cd3-de9f-804a-92bf-e77f06ad5182" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Noto Sans TC</li></ul><figure id="3e964cd3-de9f-80b2-bd4f-e232904a608a" class="image" data-notion-image="%E9%85%8D%E8%89%B2%20%C3%97%20%E5%AD%97%E9%AB%94%E7%A0%94%E7%A9%B6/EA8CA2CD-0C2F-4DCB-A6C1-9434F4C4979B.png" dir="ltr"><a href="%E9%85%8D%E8%89%B2%20%C3%97%20%E5%AD%97%E9%AB%94%E7%A0%94%E7%A9%B6/EA8CA2CD-0C2F-4DCB-A6C1-9434F4C4979B.png"><img style="width:400px" src="%E9%85%8D%E8%89%B2%20%C3%97%20%E5%AD%97%E9%AB%94%E7%A0%94%E7%A9%B6/EA8CA2CD-0C2F-4DCB-A6C1-9434F4C4979B.png"/></a></figure><figure id="3e964cd3-de9f-8001-8f91-d95a4f936846" dir="ltr"><div class="source"><a href="https://chatgpt.com/share/6ababc2f-50a8-83ee-b351-a2ae75ec9829" data-notion-file="https://chatgpt.com/share/6ababc2f-50a8-83ee-b351-a2ae75ec9829" data-notion-file-alias="6ababc2f-50a8-83ee-b351-a2ae75ec9829">6ababc2f-50a8-83ee-b351-a2ae75ec9829</a></div></figure><p id="3e964cd3-de9f-800f-a550-eac2624090b1" class="" dir="auto">
+</p><p id="3e964cd3-de9f-8035-8d5d-e720b2f4a016" class="" dir="auto">透過這次研究，我發現配色與字體並不是獨立存在的元素，而是會共同建立一個完整的視覺語言。</p><p id="3e964cd3-de9f-80d1-acda-ef7ce09fbebb" class="" dir="auto">薄荷曼波透過低飽和的薄荷綠、藍綠、淡藍與自然色系，建立清新、清涼與自由的氛圍；無襯線體則透過簡潔、幾何與沒有襯線的字形，傳達現代、數位與科技感。</p><p id="3e964cd3-de9f-8066-b740-cda8637cf602" class="" dir="auto">當兩者結合，再加入 CD、透明材質、復古電子產品等 Y2K 元素，就能形成：</p><p id="3e964cd3-de9f-8018-8440-e4c312b06809" class="" dir="auto"><strong>「清新自然 × 復古科技」的薄荷曼波視覺風格。</strong></p><figure id="3e964cd3-de9f-8079-805a-fd54df5b3cf7" class="image" data-notion-image="%E9%85%8D%E8%89%B2%20%C3%97%20%E5%AD%97%E9%AB%94%E7%A0%94%E7%A9%B6/A84E1F65-9363-442B-809C-C034678EE345.png" dir="ltr"><a href="%E9%85%8D%E8%89%B2%20%C3%97%20%E5%AD%97%E9%AB%94%E7%A0%94%E7%A9%B6/A84E1F65-9363-442B-809C-C034678EE345.png"><img style="width:400px" src="%E9%85%8D%E8%89%B2%20%C3%97%20%E5%AD%97%E9%AB%94%E7%A0%94%E7%A9%B6/A84E1F65-9363-442B-809C-C034678EE345.png"/></a></figure><p id="3e964cd3-de9f-8086-b11f-d9822a38f8fc" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

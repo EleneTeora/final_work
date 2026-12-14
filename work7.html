@@ -1,0 +1,814 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>RAIN PET｜雨傘寵物</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="41c64cd3-de9f-802a-9b1c-d0215e800c1d" class="page sans"><header><h1 class="page-title" dir="auto"><strong>RAIN PET｜雨傘寵物</strong></h1><p class="page-description" dir="auto"></p></header><div class="page-body"><figure id="41c64cd3-de9f-807b-8be3-f74e2f6ff412" dir="ltr"><div class="source"><a href="https://chatgpt.com/share/6afd7275-95f0-83ee-b513-7502c28637b4?ogimg=plain" data-notion-file="https://chatgpt.com/share/6afd7275-95f0-83ee-b513-7502c28637b4?ogimg=plain" data-notion-file-alias="6afd7275-95f0-83ee-b513-7502c28637b4?ogimg=plain">6afd7275-95f0-83ee-b513-7502c28637b4?ogimg=plain</a></div></figure><figure id="41c64cd3-de9f-80bb-a3d9-e299da810062" class="image" data-notion-image="RAIN%20PET%EF%BD%9C%E9%9B%A8%E5%82%98%E5%AF%B5%E7%89%A9/0D64E9AB-D5B7-411F-BEDC-4FAE45558301.png" dir="ltr"><a href="RAIN%20PET%EF%BD%9C%E9%9B%A8%E5%82%98%E5%AF%B5%E7%89%A9/0D64E9AB-D5B7-411F-BEDC-4FAE45558301.png"><img style="width:603px" src="RAIN%20PET%EF%BD%9C%E9%9B%A8%E5%82%98%E5%AF%B5%E7%89%A9/0D64E9AB-D5B7-411F-BEDC-4FAE45558301.png"/></a></figure><p id="41c64cd3-de9f-8063-997c-fa342b47a2b0" class="" dir="auto"><strong>給濕雨傘一個回家的地方</strong></p><p id="41c64cd3-de9f-808e-a619-c33135f9effb" class="" dir="auto">雨天結束後，雨傘不再是需要被隨手放置的物品，而是有一個專屬的位置可以回家。</p><p id="41c64cd3-de9f-8026-90df-fe2b78d49090" class="" dir="auto"><strong>01｜設計概念 Design Concept</strong></p><p id="41c64cd3-de9f-8026-8df3-fce64d3176e3" class="" dir="auto"><strong>RAIN PET 雨傘寵物</strong>是一款結合雨傘收納、吸水集水與角色互動的生活用品。</p><p id="41c64cd3-de9f-80ee-a917-c6551acdabd4" class="" dir="auto">雨天回到室內時，濕漉漉的雨傘經常造成地板積水、空間潮濕，也容易讓人忽略雨傘的收納問題。</p><p id="41c64cd3-de9f-80fd-9d2f-cf5966c9eabd" class="" dir="auto">本設計將傳統雨傘桶轉化成具有寵物意象的收納產品，透過可愛的外型、吸水結構與集水功能，讓日常生活中的小困擾成為有趣且具有設計感的使用體驗。</p><p id="41c64cd3-de9f-8046-b30f-d4cc9f3732cd" class="" dir="auto"><strong>核心理念：讓雨傘有自己的家，也讓雨水有新的用途。</strong></p><p id="41c64cd3-de9f-80ba-b0a6-ec13771cf5ff" class="" dir="auto"><strong>02｜使用者痛點 User Pain Points</strong></p><ul id="41c64cd3-de9f-80f2-95e6-f19ff6952759" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>地板濕滑：</strong> 雨傘上的積水滴落，容易造成室內地面潮濕。</li></ul><ul id="41c64cd3-de9f-80c4-85b1-c5bce35a7b80" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>收納不便：</strong> 傳統雨傘桶外型單調，且不一定能妥善固定不同尺寸的雨傘。</li></ul><ul id="41c64cd3-de9f-80ec-8b89-f5a2851fff20" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>清潔麻煩：</strong> 雨水長期累積在容器內，容易產生異味或清潔問題。</li></ul><ul id="41c64cd3-de9f-80a2-a5d1-edba99d2d13a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>缺乏設計感：</strong> 一般雨傘收納用品功能單一，難以融入居家或辦公空間。</li></ul><p id="41c64cd3-de9f-8092-9443-f8591b2c4d3d" class="" dir="auto"><strong>03｜產品設計 Product Design</strong></p><p id="41c64cd3-de9f-807e-bae0-edbfffde2289" class="" dir="auto"><strong>外觀設計</strong></p><p id="41c64cd3-de9f-804f-b419-db747163ef5f" class="" dir="auto">以貓咪為主要角色原型，將雨傘桶設計成一隻等待主人回家的小動物。</p><ul id="41c64cd3-de9f-8022-9fff-ca44b480dd55" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圓潤的身體輪廓，降低傳統收納用品的冰冷感。</li></ul><ul id="41c64cd3-de9f-8064-ae32-f6c04b4362a9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">貓耳造型作為視覺識別。</li></ul><ul id="41c64cd3-de9f-800c-bbfa-d9467a51cdb4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">正面表情增加角色個性與情感連結。</li></ul><ul id="41c64cd3-de9f-80e3-b471-d6370aeef646" class="bulleted-list" dir="auto"><li style="list-style-type:disc">身體中央設置透明水位觀察窗。</li></ul><ul id="41c64cd3-de9f-80b9-a7cb-e12ad8230185" class="bulleted-list" dir="auto"><li style="list-style-type:disc">底部設置透明集水槽，方便觀察與拆卸。</li></ul><p id="41c64cd3-de9f-80d0-90a2-ef6eedd7ca96" class="" dir="auto"><strong>品牌主視覺</strong></p><ul id="41c64cd3-de9f-80cd-b4c8-fb77517f94d1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">品牌名稱：RAIN PET</li></ul><ul id="41c64cd3-de9f-8031-a052-f55fb96a7228" class="bulleted-list" dir="auto"><li style="list-style-type:disc">中文名稱：雨傘寵物</li></ul><ul id="41c64cd3-de9f-8098-83a8-d69a517ff96c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">品牌標語：給濕雨傘一個回家的地方</li></ul><ul id="41c64cd3-de9f-8079-8b47-ef8cc4d716f0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">品牌圖像：雨傘、貓咪與水滴結合的識別符號。</li></ul><p id="41c64cd3-de9f-801c-8ea8-f93909b579c5" class="" dir="auto"><strong>04｜功能設計 Functional Features</strong></p><p id="41c64cd3-de9f-8075-9029-e0183396824d" class="" dir="auto"><strong>① 雨傘收納</strong></p><p id="41c64cd3-de9f-8094-86bc-f9f456dcb169" class="" dir="auto">將淋濕的雨傘直接插入產品上方，讓雨傘有固定的收納位置。</p><p id="41c64cd3-de9f-8007-ad92-c04edaef409d" class="" dir="auto"><strong>② 吸水結構</strong></p><p id="41c64cd3-de9f-80ac-82b6-c75e4b81ce74" class="" dir="auto">內部配置可替換式吸水材料，協助吸收雨傘表面的水分，減少水滴四處散落。</p><p id="41c64cd3-de9f-803e-b9c4-ff1c78d245ac" class="" dir="auto"><strong>③ 雨水集中</strong></p><p id="41c64cd3-de9f-804f-8059-c21c774f624c" class="" dir="auto">透過內部導流結構，將雨水集中至底部透明集水槽。</p><p id="41c64cd3-de9f-80fd-8127-fcdbbd070e00" class="" dir="auto"><strong>④ 水位觀察</strong></p><p id="41c64cd3-de9f-80d4-8426-e0c96ef61a2b" class="" dir="auto">透明集水槽搭配刻度，方便使用者掌握積水量，並適時清理。</p><p id="41c64cd3-de9f-809b-8707-d87e173db3eb" class="" dir="auto"><strong>⑤ 可拆卸清潔</strong></p><p id="41c64cd3-de9f-80b3-a49b-dfd1b2443131" class="" dir="auto">吸水材料與集水槽皆採可拆卸設計，方便清洗、晾乾及更換。</p><p id="41c64cd3-de9f-80e0-996c-c2b4eb15cc24" class="" dir="auto"><strong>⑥ 表情配件</strong></p><p id="41c64cd3-de9f-80c5-85f6-f9cce93da17c" class="" dir="auto">透過磁吸式表情配件，讓使用者自由替換角色表情，增加產品互動性與收藏價值。</p><p id="41c64cd3-de9f-8002-ab71-cb8378daf762" class="" dir="auto"><strong>05｜產品結構 Product Structure</strong></p><p id="41c64cd3-de9f-8063-82e2-c898c74cc7f1" class="" dir="auto">產品主要由以下五個部分組成：</p><ol type="1" id="41c64cd3-de9f-8006-b287-d8264a0bdf89" class="numbered-list" start="1" dir="auto"><li><strong>角色外殼：</strong> 貓咪造型的產品主體，兼具保護與視覺識別功能。</li></ol><ol type="1" id="41c64cd3-de9f-807c-a76c-c105103fc546" class="numbered-list" start="2" dir="auto"><li><strong>吸水模組：</strong> 可替換、可清潔的吸水材料。</li></ol><ol type="1" id="41c64cd3-de9f-8098-b6d7-c252f225d4cb" class="numbered-list" start="3" dir="auto"><li><strong>導流漏斗：</strong> 將雨水引導至底部集水槽。</li></ol><ol type="1" id="41c64cd3-de9f-8089-b628-e40188ccbdef" class="numbered-list" start="4" dir="auto"><li><strong>透明集水槽：</strong> 收集雨水並顯示水位。</li></ol><ol type="1" id="41c64cd3-de9f-80f7-b57b-eaf45cbf2db2" class="numbered-list" start="5" dir="auto"><li><strong>防滑底座：</strong> 增加產品穩定性，避免傾倒。</li></ol><p id="41c64cd3-de9f-80dd-b9aa-e40ed6138de8" class="" dir="auto"><strong>06｜使用流程 User Journey</strong></p><ol type="1" id="41c64cd3-de9f-8079-9de3-c68ad34257ce" class="numbered-list" start="1" dir="auto"><li><strong>回家：</strong> 雨天結束，使用者帶著濕雨傘進入室內。</li></ol><ol type="1" id="41c64cd3-de9f-80fe-bd73-db0919d86183" class="numbered-list" start="2" dir="auto"><li><strong>收納：</strong> 將雨傘插入 RAIN PET。</li></ol><ol type="1" id="41c64cd3-de9f-806c-93f7-c20a0e6384d0" class="numbered-list" start="3" dir="auto"><li><strong>吸水：</strong> 內部吸水材料吸收雨傘表面的水分。</li></ol><ol type="1" id="41c64cd3-de9f-8036-b821-cae1461524d8" class="numbered-list" start="4" dir="auto"><li><strong>集水：</strong> 多餘雨水經由導流結構流入集水槽。</li></ol><ol type="1" id="41c64cd3-de9f-8059-b3bd-de54a40e6397" class="numbered-list" start="5" dir="auto"><li><strong>清潔：</strong> 集水槽達到一定水位後，使用者取出並倒掉雨水。</li></ol><ol type="1" id="41c64cd3-de9f-8036-b155-e84c46e97884" class="numbered-list" start="6" dir="auto"><li><strong>再利用：</strong> 視雨水清潔程度與使用情境，可將收集的雨水用於非食用植物澆灌。</li></ol><p id="41c64cd3-de9f-8010-8844-d1934be022ab" class="" dir="auto"><strong>07｜視覺與配色設計 Visual Identity</strong></p><p id="41c64cd3-de9f-8063-ab19-c4de632c309e" class="" dir="auto">採用低彩度、簡約且具有生活質感的配色，讓產品不只是功能用品，也能成為室內空間的裝飾。</p><table id="41c64cd3-de9f-8040-8dba-e497a8e7c19a" class="simple-table" dir="ltr"><tbody><tr id="41c64cd3-de9f-8062-8d13-dd2985e29706" dir="ltr"><td id="=To`" class=""><strong>系列</strong></td><td id="P:_T" class=""><strong>主色調</strong></td><td id="O]Pf" class=""><strong>角色個性</strong></td></tr><tr id="41c64cd3-de9f-806e-b8a6-e03f55c63775" dir="ltr"><td id="=To`" class="">雨夜型</td><td id="P:_T" class="">深海軍藍</td><td id="O]Pf" class="">沉穩、安靜</td></tr><tr id="41c64cd3-de9f-80e8-be0a-d093ac64f5d1" dir="ltr"><td id="=To`" class="">晴雨型</td><td id="P:_T" class="">奶油米白</td><td id="O]Pf" class="">溫柔、療癒</td></tr><tr id="41c64cd3-de9f-80f6-b443-cdf6fdc342e8" dir="ltr"><td id="=To`" class="">街角型</td><td id="P:_T" class="">黑色搭配橘色</td><td id="O]Pf" class="">個性、俐落</td></tr></tbody></table><p id="41c64cd3-de9f-80a4-b6ca-d647f0c17693" class="" dir="auto"><strong>角色互動配件</strong></p><p id="41c64cd3-de9f-80f5-ba59-cee323723ca0" class="" dir="auto">設計多款可替換的磁吸表情，例如：</p><ul id="41c64cd3-de9f-803e-9089-d07d69b93c2e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">開心表情</li></ul><ul id="41c64cd3-de9f-80dc-a72d-f924cfd8076a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">睡覺表情</li></ul><ul id="41c64cd3-de9f-8057-9680-ca1d72dc6ece" class="bulleted-list" dir="auto"><li style="list-style-type:disc">生氣表情</li></ul><ul id="41c64cd3-de9f-801e-bb8e-d92693aae547" class="bulleted-list" dir="auto"><li style="list-style-type:disc">驚訝表情</li></ul><p id="41c64cd3-de9f-8073-81fd-e5171679aa61" class="" dir="auto">讓使用者依照心情或喜好自由搭配。</p><p id="41c64cd3-de9f-80bd-b67b-d3588ff6a073" class="" dir="auto"><strong>08｜包裝設計 Packaging Design</strong></p><p id="41c64cd3-de9f-8050-9584-f0ec8a1a3511" class="" dir="auto"><strong>包裝概念</strong></p><p id="41c64cd3-de9f-80ff-98cd-dfb4c129b810" class="" dir="auto">以環保牛皮紙盒作為主要包裝材質，結合深海軍藍品牌識別，呈現簡約、自然且具有設計感的商品形象。</p><p id="41c64cd3-de9f-804e-a590-f40d0c6dc218" class="" dir="auto"><strong>包裝設計特色：</strong></p><ul id="41c64cd3-de9f-8068-8231-f6a3b1bfd3a6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用牛皮紙作為主要包裝材料，降低不必要的塑膠包材。</li></ul><ul id="41c64cd3-de9f-80a6-b45e-f4ffb2a92f60" class="bulleted-list" dir="auto"><li style="list-style-type:disc">正面設置品牌 Logo、產品名稱與角色插畫。</li></ul><ul id="41c64cd3-de9f-8082-ae0f-c77284a2b489" class="bulleted-list" dir="auto"><li style="list-style-type:disc">透過產品局部開窗，讓消費者直接看見商品外觀。</li></ul><ul id="41c64cd3-de9f-80e3-ae24-de7e78ba8b37" class="bulleted-list" dir="auto"><li style="list-style-type:disc">側面加入產品使用方式與結構示意圖。</li></ul><ul id="41c64cd3-de9f-801f-87da-d65b951f29a6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">包裝內附使用說明卡、表情配件及收納袋。</li></ul><p id="41c64cd3-de9f-80f7-a102-c80c4e4fc2ec" class="" dir="auto"><strong>包裝內容物</strong></p><ol type="1" id="41c64cd3-de9f-8056-9246-ec635a98be49" class="numbered-list" start="1" dir="auto"><li>RAIN PET 雨傘收納主體</li></ol><ol type="1" id="41c64cd3-de9f-80a5-b077-dd3cf1cf4b38" class="numbered-list" start="2" dir="auto"><li>可替換式吸水材料</li></ol><ol type="1" id="41c64cd3-de9f-8054-b674-eb97f17292cf" class="numbered-list" start="3" dir="auto"><li>透明集水槽</li></ol><ol type="1" id="41c64cd3-de9f-80cb-96e9-d2fd362cef38" class="numbered-list" start="4" dir="auto"><li>磁吸表情配件</li></ol><ol type="1" id="41c64cd3-de9f-800b-83fe-dd08b6a0177d" class="numbered-list" start="5" dir="auto"><li>品牌使用說明卡</li></ol><ol type="1" id="41c64cd3-de9f-800d-a180-c4495e90ab03" class="numbered-list" start="6" dir="auto"><li>品牌束口收納袋</li></ol><p id="41c64cd3-de9f-8097-a8ae-e768a1ff47e3" class="" dir="auto"><strong>包裝視覺語言</strong></p><ul id="41c64cd3-de9f-80e7-b18d-eb284c893396" class="bulleted-list" dir="auto"><li style="list-style-type:disc">主色：深海軍藍</li></ul><ul id="41c64cd3-de9f-800b-a872-c2b32117af75" class="bulleted-list" dir="auto"><li style="list-style-type:disc">輔色：牛皮紙原色、奶油米白、暖黃色</li></ul><ul id="41c64cd3-de9f-8031-ae7e-d9d14c3ac37f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圖像：雨傘、貓咪、水滴及產品線稿</li></ul><ul id="41c64cd3-de9f-808f-bc71-d9d198d1c4a1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">字體：簡潔、易閱讀的無襯線字體</li></ul><p id="41c64cd3-de9f-801d-8627-d57b476e8a0a" class="" dir="auto"><strong>09｜永續設計 Sustainability</strong></p><p id="41c64cd3-de9f-809d-980a-f4a6b77e82e3" class="" dir="auto">RAIN PET 不只是雨傘收納用品，也希望透過產品設計重新思考日常資源的使用方式。</p><ul id="41c64cd3-de9f-80cc-bbbb-f0e13462e53c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>減少一次性用品：</strong> 透過可重複使用的吸水模組，降低一次性吸水用品的需求。</li></ul><ul id="41c64cd3-de9f-80f4-80d4-ec57c91b51d0" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>可替換零件：</strong> 各功能模組能獨立拆卸及更換，延長產品使用壽命。</li></ul><ul id="41c64cd3-de9f-80c4-9a17-ebe2da16f0dd" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>雨水再利用：</strong> 收集的雨水在適當清潔條件下，可用於非食用植物澆灌。</li></ul><ul id="41c64cd3-de9f-80c0-92b0-d7339fde9fa4" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>簡化包裝：</strong> 優先使用紙材及可回收包裝設計。</li></ul><p id="41c64cd3-de9f-8037-b458-e84a7a9b77fc" class="" dir="auto"><strong>10｜參賽亮點 Design Highlights</strong></p><p id="41c64cd3-de9f-807c-863b-d67c935ac11b" class="" dir="auto"><strong>① 功能與情感結合</strong></p><p id="41c64cd3-de9f-80d4-813f-f0b31ceb8aa3" class="" dir="auto">將原本單純的雨傘收納用品轉化為具有角色個性的生活產品，讓使用者與產品建立情感連結。</p><p id="41c64cd3-de9f-804f-961f-fc2d00bb1dc5" class="" dir="auto"><strong>② 日常痛點的創新解決</strong></p><p id="41c64cd3-de9f-8054-af5f-fda30338447d" class="" dir="auto">針對雨傘滴水、地板潮濕、收納不便等生活問題，提出整合式解決方案。</p><p id="41c64cd3-de9f-8022-941a-edd99fe44510" class="" dir="auto"><strong>③ 完整的品牌識別</strong></p><p id="41c64cd3-de9f-80c6-9c65-e1444a8997f4" class="" dir="auto">從產品造型、角色設計、配色、Logo 到包裝，建立一致的品牌視覺系統。</p><p id="41c64cd3-de9f-80b5-aa36-ee2a5a49a4ed" class="" dir="auto"><strong>④ 互動與個人化</strong></p><p id="41c64cd3-de9f-801c-b934-eff2a2ff578d" class="" dir="auto">透過磁吸表情配件，讓使用者能夠參與產品的角色塑造。</p><p id="41c64cd3-de9f-809a-90b9-fa7fc561c3ef" class="" dir="auto"><strong>⑤ 永續生活理念</strong></p><p id="41c64cd3-de9f-8093-a7b1-f9e3f8b313cc" class="" dir="auto">從可替換零件、重複使用到雨水收集，將永續概念融入實際產品功能。</p><p id="41c64cd3-de9f-80dd-a85a-d5852c7e9ab0" class="" dir="auto"><strong>11｜後續開發方向 Next Steps</strong></p><p id="41c64cd3-de9f-8037-a8cf-c0b64bfff1b2" class="" dir="auto">為了讓作品具備更高的參賽完成度，後續可以進一步發展：</p><ul id="41c64cd3-de9f-80bb-b032-cbb9056c565d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">☐ 研究市面上雨傘桶、吸水雨傘架及相關產品。</li></ul><ul id="41c64cd3-de9f-8057-87cc-c1f6ee55516f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">☐ 訪談使用者，確認雨傘收納的主要痛點。</li></ul><ul id="41c64cd3-de9f-802f-8bb4-ec9934b79401" class="bulleted-list" dir="auto"><li style="list-style-type:disc">☐ 測試不同吸水材料的吸水效率與乾燥速度。</li></ul><ul id="41c64cd3-de9f-8054-9a80-f0c1ed52ea56" class="bulleted-list" dir="auto"><li style="list-style-type:disc">☐ 設計不同尺寸雨傘的固定結構。</li></ul><ul id="41c64cd3-de9f-80ed-8803-edcdfefef512" class="bulleted-list" dir="auto"><li style="list-style-type:disc">☐ 測試導流與集水功能，確認不會漏水或溢出。</li></ul><ul id="41c64cd3-de9f-8078-b132-e11807e8b935" class="bulleted-list" dir="auto"><li style="list-style-type:disc">☐ 優化集水槽拆卸與清潔方式。</li></ul><ul id="41c64cd3-de9f-807a-b491-ca1b768b8438" class="bulleted-list" dir="auto"><li style="list-style-type:disc">☐ 製作產品 3D 模型與實體原型。</li></ul><ul id="41c64cd3-de9f-8047-a63b-fb3701c23aca" class="bulleted-list" dir="auto"><li style="list-style-type:disc">☐ 完成品牌 Logo、角色設定及包裝打樣。</li></ul><ul id="41c64cd3-de9f-80a8-96ca-e82107d7acab" class="bulleted-list" dir="auto"><li style="list-style-type:disc">☐ 進行使用者測試，蒐集操作體驗與改善建議。</li></ul><p id="41c64cd3-de9f-80da-86e0-dce358a5db71" class="" dir="auto"><strong>RAIN PET｜讓每一把濕雨傘，都有一個回家的地方。</strong></p><p id="41c64cd3-de9f-8068-8361-fa6d1ad21cb6" class="" dir="auto">這次的設計發想讓我意識到，好的產品創意不一定要來自複雜或前所未有的技術，也可以從日常生活中容易被忽略的小問題出發。最初我們從生活用品的創新開始思考，發現雨傘收納是一個具有普遍性的生活情境，因此進一步將傳統雨傘桶作為設計切入點。</p><p id="41c64cd3-de9f-80d8-9afc-f18d7baa6b11" class="" dir="auto">在討論過程中，我們不只思考如何改善雨傘滴水、地板濕滑等問題，也嘗試加入角色化的設計，讓原本功能單調的產品變得更有趣。最後以「雨傘寵物」作為概念核心，將實用功能與情感互動結合，並延伸出產品造型、角色表情、品牌識別及包裝設計。</p><p id="41c64cd3-de9f-80f0-b31c-dd26a4983d27" class="" dir="auto">我認為這次討論最大的收穫，是理解到一個完整的設計概念不能只停留在外觀或單一功能，而是需要從使用者需求出發，逐步思考產品的使用情境、操作方式及品牌價值，才能讓創意真正發展成具有完整性的商品。</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
